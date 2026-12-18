@@ -79,18 +79,54 @@
      CORTINA
      ========================================================================== */
   var intro = $('#intro');
-  if (intro) {
-    var hideIntro = function () { if (intro && !intro.hidden) { intro.hidden = true; } };
-    intro.addEventListener('transitionend', function (e) {
-      if (e.target === intro && (e.propertyName === 'clip-path' || e.propertyName === '-webkit-clip-path')) hideIntro();
-    });
-    window.setTimeout(hideIntro, 4200);
-    ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (evt) {
-      window.addEventListener(evt, function () {
-        if (!body.classList.contains('is-loaded')) body.classList.add('is-loaded');
-      }, { once: true, passive: true });
+  var introHideTimer = 0;
+  function hideIntro() {
+    if (intro && !intro.hidden) intro.hidden = true;
+    window.clearTimeout(introHideTimer);
+  }
+  if (intro) window.setTimeout(hideIntro, 4200); /* respaldo por si falla la animación */
+
+  /* Entrada del hero al abrirse la cortina: animaciones WAAPI escalonadas,
+     sólo transform/opacity, con curva suave y cancelables si el usuario interactúa. */
+  var heroAnims = [];
+  var heroIntroDone = false;
+  function cancelHeroIntro() {
+    if (!heroAnims.length) return;
+    heroAnims.forEach(function (anim) { try { anim.cancel(); } catch (e) {} });
+    heroAnims = [];
+  }
+  function runHeroIntro() {
+    if (heroIntroDone) return;
+    heroIntroDone = true;
+    if (intro) {
+      window.clearTimeout(introHideTimer);
+      introHideTimer = window.setTimeout(hideIntro, 1700);
+    }
+    if (prefersReduced() || !stage) return;
+    var easeOut = 'cubic-bezier(0.16, 0.84, 0.24, 1)';
+    function play(el, fromY, duration, delay, extra) {
+      if (!el) return;
+      var keyframes = extra
+        ? [{ opacity: 0, transform: extra[0] }, { opacity: 1, transform: extra[1] }]
+        : [{ opacity: 0, transform: 'translate3d(0,' + fromY + 'px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }];
+      heroAnims.push(el.animate(keyframes, { duration: duration, delay: delay, easing: easeOut, fill: 'backwards' }));
+    }
+    var chrome = $('#chrome');
+    play(chrome ? $('.chrome__menu', chrome) : null, -10, 700, 60);
+    play(chrome ? $('.chrome__brand', chrome) : null, -10, 700, 110);
+    play(chrome ? $('.chrome__right', chrome) : null, -10, 700, 160);
+    play($('#stageOrbit'), 0, 1400, 120, ['translate(-50%,-50%) scale(0.9)', 'translate(-50%,-50%) scale(1)']);
+    play(titleEl, 30, 1100, 200);
+    play(taglineEl, 20, 900, 330);
+    play(specsEl, 18, 900, 410);
+    play(detailLink, 16, 900, 490);
+    ['.stage__dots', '.stage__scroll', '.stage__next'].forEach(function (sel, i) {
+      play($(sel, stage), 14, 850, 560 + i * 70);
     });
   }
+  window.addEventListener('hgi:reveal', runHeroIntro);
+  if (body.classList.contains('is-loaded')) runHeroIntro();
+  window.setTimeout(function () { if (!heroIntroDone) runHeroIntro(); }, 1900);
 
   /* ==========================================================================
      HEADER FIJO + PROGRESO
@@ -182,6 +218,7 @@
     next = mod(next, SCENES.length);
     if (animating) { pendingIndex = next; return; }
     if (next === sceneIndex && !opts.force) return;
+    cancelHeroIntro();
 
     var scene = SCENES[next];
     sceneIndex = next;

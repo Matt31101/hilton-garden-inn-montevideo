@@ -23,10 +23,10 @@ python -m http.server 4173 --bind 127.0.0.1
 Abrir **http://localhost:4173/**. No hay build ni dependencias: HTML + CSS + JavaScript vanilla y fuentes locales. También funciona abriendo `index.html` directamente (para el video del modal conviene el servidor local o un hosting estático).
 
 - Página: `index.html`
-- Estilos: `assets/css/styles.css?v=20261218e`
-- Lógica: `assets/js/app.js?v=20261218e`
-- Fondo interactivo: `assets/js/bg.js?v=20261218e`
-- Efectos visuales (React Bits): `assets/js/effects.js?v=20261218e`
+- Estilos: `assets/css/styles.css?v=20261218f`
+- Lógica: `assets/js/app.js?v=20261218f`
+- Fondo interactivo: `assets/js/bg.js?v=20261218f`
+- Efectos visuales (React Bits): `assets/js/effects.js?v=20261218f`
 - Inventario de fotos, video, fuentes, fuentes de datos y notas legales: [`assets-manifest.json`](./assets-manifest.json)
 - Brief maestro y prompts para regenerar/ampliar el sitio: [`PROMPT.md`](./PROMPT.md)
 
@@ -36,7 +36,7 @@ Abrir **http://localhost:4173/**. No hay build ni dependencias: HTML + CSS + Jav
 
 | Bloque | Contenido | Animación / interacción |
 |---|---|---|
-| Cortina de entrada | Marca `HILTON GARDEN INN / Montevideo` con aro y rombo azul cielo | Se abre con un iris circular y se desmonta; se cancela con clic, teclado, scroll o touch; oculta con `prefers-reduced-motion` |
+| Cortina de entrada + entrada del hero | Marca `HILTON GARDEN INN / Montevideo` con aro pulsante, rombo azul cielo y texto escalonado sobre un velo tinta | El velo se expande y desvanece con `scale` + `opacity` (compuesto por GPU, sin `clip-path`), un aro fino se abre como iris y la marca se eleva; al revelarse, el hero entra escalonado con WAAPI (header, órbita/lente, título, tagline, specs, detalle y pie, sólo `transform`/`opacity`), se cancela con clic/teclado/scroll/touch y queda oculto con `prefers-reduced-motion` |
 | Header fijo (`#chrome`) | Botón Colección (ícono de dos líneas), wordmark centrado `HILTON GARDEN INN · MONTEVIDEO · URUGUAY` y botón Reservar | Transparente sobre el escenario; al scrollear pasa a barra translúcida con blur y barra de progreso de 1,5 px; el botón Reservar es píldora con hover azul cielo |
 | Fondo interactivo (global) | Canvas 2D fijo detrás de todas las secciones y el footer: ondas topográficas en azul cielo y marfil, polvo suspendido con parallax y resplandor que acompaña al puntero; dos glows estáticos (azul cielo arriba-izquierda, ámbar abajo-derecha) | El resplandor y las ondas siguen al puntero con suavizado; al hacer clic o tap se dispara un pulso circular; en reposo el foco deriva lentamente; el campo se mece con el scroll; se pausa con la pestaña oculta, usa menos líneas y DPR reducido en mobile y dibuja un cuadro estático con `prefers-reduced-motion` |
 | Efectos visuales interactivos (React Bits) | Inspirados en componentes de [reactbits.dev](https://reactbits.dev/get-started/index) y portados a vanilla: anillo especular que apunta al cursor, barrido de brillo y arco de luz giratorio en botones primarios (`SpecularButton`, `StarBorder`), atracción magnética con resorte (`Magnet`), luz y borde iluminado en tarjetas (`SpotlightCard`), destello diagonal al entrar (`GlareHover`), chispas al hacer clic (`ClickSpark`) y métricas que cuentan desde 0 (`CountUp`) | El anillo especular sigue el ángulo del puntero; los CTA primarios tienen un arco de luz que sólo gira cuando están visibles; el magnet usa física de resorte y `translate`; spotlight y magnet comparten un único loop rAF con lectura/escritura separadas; el destello cruza en 760 ms; las chispas usan un canvas superpuesto que sólo se anima mientras hay pulsos; todo se desactiva con `prefers-reduced-motion` |
@@ -130,7 +130,7 @@ Hotel/
 - **Colores y tipografías:** tokens al inicio de `assets/css/styles.css` (`:root`), fuentes en `@font-face`.
 - **Efectos visuales:** `assets/js/effects.js` aplica los efectos por selector (`.btn, .chrome__cta, .round, .stage__next-circle, .film__play .circle` para specular/brillo; `.promo, .col-card, .sudes__tea, .dayuse, .film, .contact-card` para spotlight; `.promo, .col-card, .bento, .hotel__fig--main, .well__banner, .ubi__fig--main, .resv__fig` para glare; `.stat__digits[data-count]` para CountUp). Los parámetros de magnet (padding, strength, maxOffset, resorte) y del fondo (líneas, fps, DPR) están al inicio de cada módulo. Para desactivar todo el movimiento, alcanza con `prefers-reduced-motion`; para quitar sólo los efectos, no cargar `effects.js`.
 - **Fondo interactivo:** en `assets/js/bg.js` se ajustan la cantidad de líneas (`count` y `mCount`), la amplitud (`amp1`/`amp2`), la opacidad (`alpha`), el radio de influencia (`R`), la densidad de polvo y los colores (`SKY`, `IVORY`). Los glows estáticos de esquina viven en `.bg-canvas` (CSS). Para desactivarlo, alcanza con quitar el `<canvas id="bgCanvas">` y la etiqueta `<script>` de `bg.js`.
-- **Caché:** al modificar CSS o JS, subir el `?v=` de `index.html` (actualmente `20261218e`).
+- **Caché:** al modificar CSS o JS, subir el `?v=` de `index.html` (actualmente `20261218f`).
 
 ---
 

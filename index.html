@@ -11,7 +11,7 @@
   <link rel="preload" href="./assets/fonts/BodoniModa-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/img/escena-montevideo-bg.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261218e">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261218f">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_UY">
@@ -25,11 +25,19 @@
     document.documentElement.classList.add('js');
     (function () {
       var done = false;
-      function reveal() { if (done) return; done = true; document.body.classList.add('is-loaded'); }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.setTimeout(reveal, 650); });
-      else window.setTimeout(reveal, 650);
-      window.addEventListener('load', function () { window.setTimeout(reveal, 250); });
-      window.setTimeout(reveal, 2200);
+      function reveal() {
+        if (done || !document.body) return;
+        done = true;
+        document.body.classList.add('is-loaded');
+        try { window.dispatchEvent(new Event('hgi:reveal')); } catch (e) {}
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.setTimeout(reveal, 600); });
+      else window.setTimeout(reveal, 600);
+      window.addEventListener('load', function () { window.setTimeout(reveal, 180); });
+      window.setTimeout(reveal, 1500);
+      ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (evt) {
+        window.addEventListener(evt, reveal, { once: true, passive: true });
+      });
     })();
   </script>
 
@@ -1233,8 +1241,8 @@
     </div>
   </dialog>
 
-  <script src="./assets/js/app.js?v=20261218e" defer></script>
-  <script src="./assets/js/bg.js?v=20261218e" defer></script>
-  <script src="./assets/js/effects.js?v=20261218e" defer></script>
+  <script src="./assets/js/app.js?v=20261218f" defer></script>
+  <script src="./assets/js/bg.js?v=20261218f" defer></script>
+  <script src="./assets/js/effects.js?v=20261218f" defer></script>
 </body>
 </html>
