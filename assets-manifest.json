@@ -100,411 +100,522 @@
   ],
   "images": [
     {
-      "file": "assets/img/escena-montevideo-bg.jpg",
+      "file": "assets/img/escena-montevideo-bg.webp",
       "width": 1920,
       "height": 1278,
-      "size_kb": 424,
+      "size_kb": 311,
       "area": "Escenario",
       "role": "Fondo de la escena 1 «Montevideo» (fachada al atardecer). También en la colección como referencia del hotel.",
       "original_source": "w_07.jpg",
       "source_url": "https://lirp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/_DSC2526-Modifier-1920w.jpg",
-      "source_page": "https://hiltongardeninnmontevideo-promos.com/"
+      "source_page": "https://hiltongardeninnmontevideo-promos.com/",
+      "format": "WebP",
+      "quality": 80,
+      "orig_jpg_kb": 424
     },
     {
-      "file": "assets/img/escena-montevideo-lens.jpg",
+      "file": "assets/img/escena-montevideo-lens.webp",
       "width": 1200,
       "height": 1200,
-      "size_kb": 301,
+      "size_kb": 189,
       "area": "Escenario / El hotel",
       "role": "Lente de la escena 1 y figura principal de la sección 01 «El hotel» (fachada de día).",
       "original_source": "w_20.jpg",
       "source_url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/5c/a6/d0/caption.jpg?w=1200&h=1200&s=1",
-      "source_page": "https://www.tripadvisor.com/Hotel_Feature-g294323-d9451803-zft9161-Hilton_Garden_Inn_Montevideo.html"
+      "source_page": "https://www.tripadvisor.com/Hotel_Feature-g294323-d9451803-zft9161-Hilton_Garden_Inn_Montevideo.html",
+      "format": "WebP",
+      "quality": 80,
+      "orig_jpg_kb": 301
     },
     {
-      "file": "assets/img/escena-sudestada-bg.jpg",
+      "file": "assets/img/escena-sudestada-bg.webp",
       "width": 1920,
       "height": 1440,
-      "size_kb": 412,
+      "size_kb": 216,
       "area": "Escenario",
       "role": "Fondo de la escena 2 «Sudestada» (mesa de brunch/desayuno vista desde arriba).",
       "original_source": "59_sudestadate4_59d3e14b.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/sudestadate4-59d3e14b-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 412
     },
     {
-      "file": "assets/img/escena-sudestada-lens.jpg",
+      "file": "assets/img/escena-sudestada-lens.webp",
       "width": 1300,
       "height": 1950,
-      "size_kb": 264,
+      "size_kb": 102,
       "area": "Escenario / Promos",
       "role": "Lente de la escena 2 y modal del «Servicio de Té» (torre de tres pisos).",
       "original_source": "12_HGI_T_C3_A9_Agosto_2025_6.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/HGI+T%C3%A9+Agosto+2025-6-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 264
     },
     {
-      "file": "assets/img/escena-estancia-bg.jpg",
+      "file": "assets/img/escena-estancia-bg.webp",
       "width": 2200,
       "height": 1468,
-      "size_kb": 358,
+      "size_kb": 183,
       "area": "Escenario",
       "role": "Fondo de la escena 3 «Estancia» (habitación King con sofá, lámpara y pared naranja).",
       "original_source": "w_24.jpg",
       "source_url": "https://hilton-garden-inn-montevideo.besthotelsmontevideo.com/data/Pics/OriginalPhoto/17215/1721585/1721585314/pic-hilton-garden-inn-montevideo-montevideo-13.JPEG",
-      "source_page": "https://hilton-garden-inn-montevideo.besthotelsmontevideo.com/es/"
+      "source_page": "https://hilton-garden-inn-montevideo.besthotelsmontevideo.com/es/",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 358
     },
     {
-      "file": "assets/img/escena-estancia-lens.jpg",
+      "file": "assets/img/escena-estancia-lens.webp",
       "width": 1920,
       "height": 1277,
-      "size_kb": 316,
+      "size_kb": 175,
       "area": "Escenario / Galería",
       "role": "Lente de la escena 3 y slide «Suite» de la galería de habitaciones (living/escritorio con vista).",
       "original_source": "38_Suite_Escritorio.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Suite+Escritorio-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 316
     },
     {
-      "file": "assets/img/escena-piscina-bg.jpg",
+      "file": "assets/img/escena-piscina-bg.webp",
       "width": 1920,
       "height": 931,
-      "size_kb": 230,
+      "size_kb": 102,
       "area": "Escenario / Bienestar",
       "role": "Fondo de la escena 4 «Piscina» y banner de la sección 04 «Bienestar» (piscina cubierta con deck de madera).",
       "original_source": "24_Piscina.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Piscina-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 230
     },
     {
-      "file": "assets/img/escena-piscina-lens.jpg",
+      "file": "assets/img/escena-piscina-lens.webp",
       "width": 1800,
       "height": 1197,
-      "size_kb": 296,
+      "size_kb": 130,
       "area": "Escenario",
       "role": "Lente de la escena 4 «Piscina»: mesa de café y frutas («después del agua, el té»).",
       "original_source": "35_Sudestada_Desayuno_26.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Sudestada-Desayuno-26-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 296
     },
     {
-      "file": "assets/img/rambla.jpg",
+      "file": "assets/img/rambla.webp",
       "width": 1920,
       "height": 1008,
-      "size_kb": 237,
+      "size_kb": 150,
       "area": "Ubicación",
       "role": "Figura principal de la sección 08 «Ubicación»: playa de la Rambla y skyline de Montevideo.",
       "original_source": "53_paisaje_playa_ciudad_1.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/paisaje-playa-ciudad+1-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 237
     },
     {
-      "file": "assets/img/card-montevideo.jpg",
+      "file": "assets/img/card-montevideo.webp",
       "width": 667,
       "height": 1001,
-      "size_kb": 107,
+      "size_kb": 51,
       "area": "Colección",
       "role": "Tarjeta 01 «Montevideo» del overlay de colección (fachada nocturna con cartel iluminado).",
       "original_source": "w_02.jpg",
       "source_url": "https://www.richof.com/wp-content/uploads/2023/04/24_Hilton-Garden-Inn-Federico-Cairoli.jpg",
-      "source_page": "https://www.richof.com/proyectos/hotel-hilton-montevideo/"
+      "source_page": "https://www.richof.com/proyectos/hotel-hilton-montevideo/",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 107
     },
     {
-      "file": "assets/img/card-sudestada.jpg",
+      "file": "assets/img/card-sudestada.webp",
       "width": 1300,
       "height": 1954,
-      "size_kb": 231,
+      "size_kb": 77,
       "area": "Colección",
       "role": "Tarjeta 02 «Sudestada» (plato de autor con copa de vino).",
       "original_source": "28_Sudestada_Platos_App_33.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Sudestada+Platos+App-33-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 231
     },
     {
-      "file": "assets/img/card-estancia.jpg",
+      "file": "assets/img/card-estancia.webp",
       "width": 1920,
       "height": 1080,
-      "size_kb": 238,
+      "size_kb": 133,
       "area": "Colección / Galería",
       "role": "Tarjeta 03 «Estancia», slide «Deluxe King» y miniatura de la galería.",
       "original_source": "w_17.jpg",
       "source_url": "https://tohotel.com/data/Photos/1920x1080w/17565/1756569/1756569015/Hilton-Garden-Inn-Montevideo-Exterior.JPEG",
-      "source_page": "https://tohotel.com/hotel/hiltongardeninnmontevideo"
+      "source_page": "https://tohotel.com/hotel/hiltongardeninnmontevideo",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 238
     },
     {
-      "file": "assets/img/card-piscina.jpg",
+      "file": "assets/img/card-piscina.webp",
       "width": 1920,
       "height": 931,
-      "size_kb": 246,
+      "size_kb": 102,
       "area": "Colección / Promos",
       "role": "Tarjeta 04 «Piscina» y modal del «Day use (Piscina + Té)».",
       "original_source": "51_montevideo_dayuse.png",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/montevideo-dayuse-2880w.png",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 246
     },
     {
-      "file": "assets/img/hotel-cartel.jpg",
+      "file": "assets/img/hotel-cartel.webp",
       "width": 550,
       "height": 814,
-      "size_kb": 102,
+      "size_kb": 65,
       "area": "El hotel",
       "role": "Inset circular de la sección 01 «El hotel»: cartel de Hilton Garden Inn contra el cielo azul.",
       "original_source": "w_00.jpg",
       "source_url": "https://media-cdn.tripadvisor.com/media/photo-p/09/f1/e2/96/fachada.jpg",
-      "source_page": "https://www.tripadvisor.com.sg/Hotel_Review-g294323-d9451803-Reviews-Hilton_Garden_Inn_Montevideo-Montevideo_Montevideo_Department.html"
+      "source_page": "https://www.tripadvisor.com.sg/Hotel_Review-g294323-d9451803-Reviews-Hilton_Garden_Inn_Montevideo-Montevideo_Montevideo_Department.html",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 102
     },
     {
-      "file": "assets/img/hotel-ingreso.jpg",
+      "file": "assets/img/hotel-ingreso.webp",
       "width": 800,
       "height": 532,
-      "size_kb": 94,
+      "size_kb": 54,
       "area": "Ubicación",
       "role": "Inset de la sección 08: ingreso vidriado del hotel al anochecer.",
       "original_source": "w_11.jpg",
       "source_url": "https://media.licdn.com/dms/image/v2/C5622AQE--bYt1K7nBg/feedshare-shrink_800/feedshare-shrink_800/0/1652279464710?e=2147483647&v=beta&t=qpuUCAelMMN7joKK3HywGIcBlK1lfYvjsSgJmP4uMIg",
-      "source_page": "https://es.linkedin.com/posts/estudio-gomez-platero-arquitectos_arquitectura-architecture-arquitecturauy-activity-6930162373827715072-2Oe0"
+      "source_page": "https://es.linkedin.com/posts/estudio-gomez-platero-arquitectos_arquitectura-architecture-arquitecturauy-activity-6930162373827715072-2Oe0",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 94
     },
     {
-      "file": "assets/img/hotel-atardecer.jpg",
+      "file": "assets/img/hotel-atardecer.webp",
       "width": 700,
       "height": 466,
-      "size_kb": 82,
+      "size_kb": 41,
       "area": "Promos",
       "role": "Imagen de la promoción «SHOP & STAY» y su modal (fachada iluminada al atardecer).",
       "original_source": "w_01.jpg",
       "source_url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/13/6d/e5/exterior.jpg?w=700&h=-1&s=1",
-      "source_page": "https://www.tripadvisor.com/Hotel_Review-g294323-d9451803-Reviews-Hilton_Garden_Inn_Montevideo-Montevideo_Montevideo_Department.html"
+      "source_page": "https://www.tripadvisor.com/Hotel_Review-g294323-d9451803-Reviews-Hilton_Garden_Inn_Montevideo-Montevideo_Montevideo_Department.html",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 82
     },
     {
-      "file": "assets/img/hab-deluxe-doble.jpg",
+      "file": "assets/img/hab-deluxe-doble.webp",
       "width": 1188,
       "height": 790,
-      "size_kb": 78,
+      "size_kb": 32,
       "area": "Galería",
       "role": "Slide y miniatura «Deluxe Doble» de la galería de habitaciones.",
       "original_source": "07_Deluxe_Double_Double_1.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Deluxe+Double+Double+1-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 78
     },
     {
-      "file": "assets/img/hab-accesible.jpg",
+      "file": "assets/img/hab-accesible.webp",
       "width": 1920,
       "height": 1282,
-      "size_kb": 177,
+      "size_kb": 70,
       "area": "Galería",
       "role": "Slide y miniatura «Accesible» de la galería de habitaciones.",
       "original_source": "13_HabitacionDescapacitada_WEB_4.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/HabitacionDescapacitada-WEB-4-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 177
     },
     {
-      "file": "assets/img/sudestada-mesa.jpg",
+      "file": "assets/img/sudestada-mesa.webp",
       "width": 1204,
       "height": 803,
-      "size_kb": 136,
+      "size_kb": 53,
       "area": "Sudestada / Promos",
       "role": "Bento «La mesa», imagen de «Cine + Cena + Estadía para 2» y su modal.",
       "original_source": "58_sudestada_34491296.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/sudestada-34491296-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 136
     },
     {
-      "file": "assets/img/sudestada-desayuno.jpg",
+      "file": "assets/img/sudestada-desayuno.webp",
       "width": 1920,
       "height": 1278,
-      "size_kb": 402,
+      "size_kb": 238,
       "area": "Sudestada / Promos",
       "role": "Bento «Desayuno buffet» y modal del «Desayuno Buffet».",
       "original_source": "30_Sudestada_Servicio_de_T_C3_A9_19.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Sudestada+Servicio+de+T%C3%A9-19-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 402
     },
     {
-      "file": "assets/img/sudestada-plato.jpg",
+      "file": "assets/img/sudestada-plato.webp",
       "width": 1920,
       "height": 1277,
-      "size_kb": 264,
+      "size_kb": 116,
       "area": "Sudestada / Promos",
       "role": "Bento «Platos de autor» y modal del «Almuerzo Buffet».",
       "original_source": "19_Menu_Ejecutivo2_129ee02b.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Menu+Ejecutivo2-129ee02b-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 264
     },
     {
-      "file": "assets/img/sudestada-croquetas.jpg",
+      "file": "assets/img/sudestada-croquetas.webp",
       "width": 1920,
       "height": 1277,
-      "size_kb": 247,
+      "size_kb": 107,
       "area": "Sudestada",
       "role": "Bento «Para compartir» (croquetas y vino blanco).",
       "original_source": "29_Sudestada_Platos_App_8.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Sudestada+Platos+App-8-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 247
     },
     {
-      "file": "assets/img/sudestada-merienda.jpg",
+      "file": "assets/img/sudestada-merienda.webp",
       "width": 1794,
       "height": 1346,
-      "size_kb": 194,
+      "size_kb": 96,
       "area": "Sudestada",
       "role": "Bento «Merienda · pastelería» (cake de dulce de leche y nueces).",
       "original_source": "32_Sudestada_Carta_Merienda_4_662516ca_e3c9.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Sudestada-Carta-Merienda-4-662516ca-e3c92f52-58bb66d9-254d5603-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 194
     },
     {
-      "file": "assets/img/sudestada-huevos.jpg",
+      "file": "assets/img/sudestada-huevos.webp",
       "width": 1000,
       "height": 1333,
-      "size_kb": 228,
+      "size_kb": 122,
       "area": "Sudestada",
       "role": "Bento «Cenas con vista» (huevos, papas y chimichurri).",
       "original_source": "57_sudestada_plato2.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/sudestada+plato2-1000w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 228
     },
     {
-      "file": "assets/img/salon-orquidea.jpg",
+      "file": "assets/img/salon-orquidea.webp",
       "width": 1600,
       "height": 1200,
-      "size_kb": 233,
+      "size_kb": 103,
       "area": "Eventos",
       "role": "Selector de salones: Orquídea A & B (montaje auditorio).",
       "original_source": "21_ORQUIDEAB_281_29.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/ORQUIDEAB+%281%29-1920w.JPG",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 233
     },
     {
-      "file": "assets/img/salon-jazmin.jpg",
+      "file": "assets/img/salon-jazmin.webp",
       "width": 1920,
       "height": 1277,
-      "size_kb": 356,
+      "size_kb": 189,
       "area": "Eventos",
       "role": "Selector de salones: Jazmín (mesas de trabajo y ventanales).",
       "original_source": "17_Jazmin.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Jazmin-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 356
     },
     {
-      "file": "assets/img/salon-fresia.jpg",
+      "file": "assets/img/salon-fresia.webp",
       "width": 1300,
       "height": 528,
-      "size_kb": 140,
+      "size_kb": 85,
       "area": "Eventos",
       "role": "Selector de salones: Fresia (sala de reuniones).",
       "original_source": "10_FRESIA.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/FRESIA-1920w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 140
     },
     {
-      "file": "assets/img/salon-aleli.jpg",
+      "file": "assets/img/salon-aleli.webp",
       "width": 1920,
       "height": 1277,
-      "size_kb": 345,
+      "size_kb": 217,
       "area": "Eventos",
       "role": "Selector de salones: Alelí (mesa de directorio).",
       "original_source": "04_ALELI_DSC2594_Modifier.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/ALELI+_DSC2594-Modifier-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 345
     },
     {
-      "file": "assets/img/promo-ladies.jpg",
+      "file": "assets/img/promo-ladies.webp",
       "width": 1600,
       "height": 1378,
-      "size_kb": 161,
+      "size_kb": 62,
       "area": "Promos",
       "role": "Tarjeta y modal de «Ladies Night»; también se usa en «Ladies Night + Cine».",
       "original_source": "56_shutterstock_1120892756.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/shutterstock_1120892756-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 161
     },
     {
-      "file": "assets/img/promo-escapada.jpg",
+      "file": "assets/img/promo-escapada.webp",
       "width": 1600,
       "height": 1067,
-      "size_kb": 244,
+      "size_kb": 122,
       "area": "Promos",
       "role": "Tarjeta y modal de «Escapada para dos».",
       "original_source": "49_escapada_romantica_2_9e2f73eb.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/escapada+romantica+2-9e2f73eb-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 244
     },
     {
-      "file": "assets/img/promo-family.jpg",
+      "file": "assets/img/promo-family.webp",
       "width": 1600,
       "height": 1067,
-      "size_kb": 120,
+      "size_kb": 49,
       "area": "Promos",
       "role": "Tarjeta y modal de «Family Plan».",
       "original_source": "08_FAMILY_PLAN_FINDE.png",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/FAMILY-PLAN-FINDE-2880w.png",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 120
     },
     {
-      "file": "assets/img/promo-cine.jpg",
+      "file": "assets/img/promo-cine.webp",
       "width": 587,
       "height": 668,
-      "size_kb": 57,
+      "size_kb": 23,
       "area": "Promos",
       "role": "Tarjeta y modal de «Cine & Estadía para 2» y de «Cena & Cine para 2» (balde de pochoclo y bebidas).",
       "original_source": "02_4904455121_7b938858.png",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/4904455121-7b938858-2880w.png",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 57
     },
     {
-      "file": "assets/img/promo-pijamada.jpg",
+      "file": "assets/img/promo-pijamada.webp",
       "width": 1080,
       "height": 789,
-      "size_kb": 116,
+      "size_kb": 50,
       "area": "Promos",
       "role": "Tarjeta y modal de «Experiencia Pijamada».",
       "original_source": "55_pijamada_41ec2f23_b747cdaa.png",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/pijamada-41ec2f23-b747cdaa-2880w.png",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 116
     },
     {
-      "file": "assets/img/promo-bodas.jpg",
+      "file": "assets/img/promo-bodas.webp",
       "width": 1600,
       "height": 1067,
-      "size_kb": 107,
+      "size_kb": 37,
       "area": "Promos",
       "role": "Tarjeta y modal de «Paquete Bodas».",
       "original_source": "52_nochebodas_8f6d1480.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/nochebodas-8f6d1480-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 107
     },
     {
-      "file": "assets/img/promo-quince.jpg",
+      "file": "assets/img/promo-quince.webp",
       "width": 1600,
       "height": 1228,
-      "size_kb": 256,
+      "size_kb": 132,
       "area": "Promos",
       "role": "Tarjeta y modal de «Paquete Quinceañera».",
       "original_source": "23_Paquete_Quincea_C3_B1era_c866080e.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/Paquete-Quincea-C3-B1era-c866080e-2880w.jpg",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 256
     },
     {
-      "file": "assets/img/promo-fiestas.jpg",
+      "file": "assets/img/promo-fiestas.webp",
       "width": 676,
       "height": 849,
-      "size_kb": 65,
+      "size_kb": 30,
       "area": "Promos",
       "role": "Panel «Navidad & Año Nuevo»: copas de espumante brindando.",
       "original_source": "47_cena_ano.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/cena+ano-1920w.JPG",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 65
     },
     {
-      "file": "assets/img/promo-restaurant.jpg",
+      "file": "assets/img/promo-restaurant.webp",
       "width": 677,
       "height": 849,
-      "size_kb": 73,
+      "size_kb": 36,
       "area": "Reservar",
       "role": "Figura de la sección 09 «Reservar»: mesa servida con platos y copas.",
       "original_source": "46_brunch1.jpg",
       "source_url": "https://irp.cdn-website.com/b1ee96e0/dms3rep/multi/opt/brunch1-1920w.JPG",
-      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix"
+      "source_page": "Sitio de promociones del hotel (hiltongardeninnmontevideo-promos.com) · CDN Wix",
+      "format": "WebP",
+      "quality": 76,
+      "orig_jpg_kb": 73
     }
   ],
   "video": {
@@ -526,7 +637,9 @@
       "Stream #0:0[0x1](und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(progressive), 1280x720 [SAR 1:1 DAR 16:9], 1439 kb/s, 25 fps, 25 tbr, 12800 tbn (default)",
       "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 2 kb/s (default)"
     ],
-    "note": "La versión original pesa ~17 MB (1920×1080, 25 fps, ~3,4 Mb/s) y su pista de audio es silencio (-91 dB). Se reduce a 720p para el modal sin alterar el contenido; el video se reproduce sin sonido."
+    "note": "La versión original pesa ~17 MB (1920×1080, 25 fps, ~3,4 Mb/s) y su pista de audio es silencio (-91 dB). Se reduce a 720p para el modal sin alterar el contenido; el video se reproduce sin sonido.",
+    "poster_loading": "El atributo poster se asigna por JS al abrir el modal (HTML con preload=\"none\"); el póster no se descarga en la carga inicial.",
+    "initial_transfer_kb": 0
   },
   "content_data": {
     "stats_hotel": [
@@ -676,14 +789,88 @@
     "nota": "Los precios y condiciones fueron relevados de la tienda online del hotel el 18/12/2026 y pueden variar. El detalle completo de cada promoción está embebido en assets/js/app.js (objeto PROMOS) y se muestra en el diálogo de cada tarjeta."
   },
   "accessibility_and_qa": {
-    "axe_core": "0 violaciones WCAG 2.1 A/AA + best-practice en carga inicial, colección abierta, diálogo de promoción, diálogo de película y página completa.",
+    "axe_core": "0 violaciones WCAG 2.1 A/AA + best-practice en carga inicial, colección abierta, diálogo de promoción, diálogo de película y página completa (reaplicado tras agregar los efectos React Bits).",
     "functional_tests": "28/28 pruebas Playwright aprobadas (arrastre, teclado, foco, colección, galería, salones, promociones, diálogos, video, formulario).",
     "overflow": "Sin scroll horizontal entre 360 y 1920 px.",
-    "reduced_motion": "Soportado (sin cortina, Ken Burns, órbita, lente ni transiciones; cambio de escena instantáneo)."
+    "reduced_motion": "Soportado: sin cortina, Ken Burns, órbita, lente, reveals ni transiciones; cambio de escena instantáneo; sin efectos React Bits (no se inyectan spans/canvas/listeners); fondo dibuja un único cuadro estático; cifras en su valor final.",
+    "performance_local": {
+      "environment": "Playwright + Edge headless, 1440×900, 18/12/2026",
+      "lcp_ms": 1324,
+      "cls": 0,
+      "load_ms": 490,
+      "initial_transfer_kb": 2402,
+      "resources": 21,
+      "before_lcp_ms": 1984,
+      "before_load_ms": 2077,
+      "before_transfer_kb": 4256,
+      "scroll_fps_headless": {
+        "after": 100.4,
+        "before": 76
+      },
+      "notes": "Medición local; los valores absolutos varían según red y equipo. Imágenes WebP (-47% de peso), póster de video diferido, fondo a ~36 fps con pausa fuera de pantalla, loop rAF compartido para magnet+spotlight y sin backdrop-filter en mobile."
+    }
   },
   "legal_notes": [
     "Sitio de demostración no oficial. La marca Hilton Garden Inn, las fotografías, el video y los datos pertenecen a sus titulares y se usan con fines de prototipo.",
     "Antes de publicar: obtener autorización del hotel, validar tarifas/vigencia de promociones, revisar la línea de WhatsApp y confirmar textos de reseñas.",
     "Las fotos de huéspedes/promociones (p. ej. banco de imágenes del sitio del hotel) pueden tener licencias de terceros; reemplazar por material propio autorizado para uso comercial."
-  ]
+  ],
+  "images_summary": {
+    "count": 37,
+    "total_kb": 4050,
+    "orig_jpg_total_kb": 7937,
+    "format": "WebP (calidad 76; fachadas del hero 80)",
+    "note": "Se conservan las dimensiones originales de cada foto; se reemplazaron los JPEG por WebP (-47% de peso)."
+  },
+  "og_image": {
+    "file": "assets/img/og-hgi-montevideo.jpg",
+    "width": 1200,
+    "height": 630,
+    "size_kb": 154,
+    "format": "JPEG",
+    "role": "Imagen Open Graph / Twitter (1200×630), recorte de la fachada al atardecer; no se carga en la página."
+  },
+  "interactive_effects": {
+    "reference": "React Bits · https://reactbits.dev/get-started/index",
+    "license": "MIT + Commons Clause (David Haz). Los componentes se consultaron en el registro público (https://reactbits.dev/r/<Name>-JS-CSS.json) como referencia y se reimplementaron en JavaScript/CSS vanilla; el sitio no incluye React ni la dependencia motion.",
+    "file": "assets/js/effects.js",
+    "components": [
+      {
+        "name": "SpecularButton",
+        "url": "https://reactbits.dev/components/specular-button",
+        "use": "Anillo especular cónico que sigue el ángulo del puntero en botones, pills y círculos."
+      },
+      {
+        "name": "StarBorder",
+        "url": "https://reactbits.dev/animations/star-border",
+        "use": "Arco de luz que recorre el borde de los CTA primarios (sólo gira cuando están visibles)."
+      },
+      {
+        "name": "Magnet",
+        "url": "https://reactbits.dev/animations/magnet",
+        "use": "Atracción magnética con física de resorte en botones y círculos."
+      },
+      {
+        "name": "SpotlightCard",
+        "url": "https://reactbits.dev/components/spotlight-card",
+        "use": "Luz radial y borde iluminado que siguen al puntero en tarjetas y paneles, con capas estáticas compuestas por GPU."
+      },
+      {
+        "name": "GlareHover",
+        "url": "https://reactbits.dev/animations/glare-hover",
+        "use": "Destello diagonal que cruza la superficie al entrar."
+      },
+      {
+        "name": "ClickSpark",
+        "url": "https://reactbits.dev/animations/click-spark",
+        "use": "Chispas radiales en un canvas superpuesto al hacer clic en elementos interactivos."
+      },
+      {
+        "name": "CountUp",
+        "url": "https://reactbits.dev/text-animations/count-up",
+        "use": "Métricas 172 / 200 / 05 que cuentan desde 0 al entrar en pantalla."
+      }
+    ],
+    "background": "El fondo interactivo (assets/js/bg.js) es propio del proyecto (ondas topográficas, polvo, resplandor y pulsos); se inspiró en la categoría Backgrounds de React Bits y en el fondo Silk/Topography, sin portar código de esos componentes."
+  }
 }

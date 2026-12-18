@@ -10,15 +10,15 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e11'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23b6d2ee' stroke-width='1.4'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f1ede4'%3EH%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="./assets/fonts/BodoniModa-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/img/escena-montevideo-bg.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261218c">
+  <link rel="preload" href="./assets/img/escena-montevideo-bg.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261218e">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_UY">
   <meta property="og:site_name" content="Hilton Garden Inn Montevideo">
   <meta property="og:title" content="Hilton Garden Inn Montevideo · Estancias frente al río">
   <meta property="og:description" content="Somos Hilton, somos hospitalidad. Habitaciones y suites, Sudestada Restaurante & Bar, piscina interior climatizada y eventos en el Buceo, Montevideo.">
-  <meta property="og:image" content="./assets/img/escena-montevideo-bg.jpg">
+  <meta property="og:image" content="./assets/img/og-hgi-montevideo.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <script>
@@ -74,6 +74,7 @@
 
   <!-- Fondo interactivo: ondas topográficas, polvo suspendido y resplandor del puntero -->
   <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-pointer" id="bgPointer" aria-hidden="true"></div>
 
   <!-- Cortina de entrada -->
   <div class="intro" id="intro" aria-hidden="true">
@@ -107,7 +108,7 @@
     <!-- ===================== ESCENARIO / HERO ===================== -->
     <section class="stage" id="stage" aria-roledescription="carrusel" aria-label="Colección de estancias de Hilton Garden Inn Montevideo">
       <div class="stage__bg" aria-hidden="true">
-        <div class="stage__layer is-base" id="stageBase" style="background-image:url('./assets/img/escena-montevideo-bg.jpg')"></div>
+        <div class="stage__layer is-base" id="stageBase" style="background-image:url('./assets/img/escena-montevideo-bg.webp')"></div>
         <div class="stage__layer stage__layer--in" id="stageIn"></div>
       </div>
       <div class="stage__veil" aria-hidden="true"></div>
@@ -133,7 +134,7 @@
           <span class="orbit__tick orbit__tick--w"></span>
 
           <div class="stage__lens" id="stageLens">
-            <div class="lens__img is-on" id="lensA" style="background-image:url('./assets/img/escena-montevideo-lens.jpg')"></div>
+            <div class="lens__img is-on" id="lensA" style="background-image:url('./assets/img/escena-montevideo-lens.webp')"></div>
             <div class="lens__img" id="lensB"></div>
             <span class="lens__gloss" aria-hidden="true"></span>
           </div>
@@ -190,15 +191,15 @@
             <dl class="stats" data-reveal style="--d:.14s">
               <div class="stat">
                 <dt class="micro">Habitaciones</dt>
-                <dd><span class="stat__num">172</span><span class="stat__txt">entre Deluxe y suites</span></dd>
+                <dd><span class="stat__num"><span class="stat__digits" data-count="172">172</span></span><span class="stat__txt">entre Deluxe y suites</span></dd>
               </div>
               <div class="stat">
                 <dt class="micro">Rambla</dt>
-                <dd><span class="stat__num">200<small>m</small></span><span class="stat__txt">a pasos del río</span></dd>
+                <dd><span class="stat__num"><span class="stat__digits" data-count="200">200</span><small>m</small></span><span class="stat__txt">a pasos del río</span></dd>
               </div>
               <div class="stat">
                 <dt class="micro">Salones</dt>
-                <dd><span class="stat__num">05</span><span class="stat__txt">con luz natural</span></dd>
+                <dd><span class="stat__num"><span class="stat__digits" data-count="5" data-pad="2">05</span></span><span class="stat__txt">con luz natural</span></dd>
               </div>
               <div class="stat">
                 <dt class="micro">Terraza</dt>
@@ -223,11 +224,11 @@
 
           <div class="hotel__media" data-reveal style="--d:.1s">
             <figure class="media hotel__fig hotel__fig--main">
-              <img src="./assets/img/escena-montevideo-lens.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Fachada de Hilton Garden Inn Montevideo de día, con su cartel sobre la avenida.">
+              <img src="./assets/img/escena-montevideo-lens.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Fachada de Hilton Garden Inn Montevideo de día, con su cartel sobre la avenida.">
               <figcaption class="micro">Av. Dr. Luis Bonavita 1315 · Buceo</figcaption>
             </figure>
             <figure class="media hotel__fig hotel__fig--round">
-              <img src="./assets/img/hotel-cartel.jpg" width="550" height="814" loading="lazy" decoding="async" alt="Cartel de Hilton Garden Inn Montevideo contra el cielo azul.">
+              <img src="./assets/img/hotel-cartel.webp" width="550" height="814" loading="lazy" decoding="async" alt="Cartel de Hilton Garden Inn Montevideo contra el cielo azul.">
             </figure>
             <div class="hotel__badge glass">
               <span class="micro">A 200 m de la Rambla</span>
@@ -284,27 +285,27 @@
 
         <div class="sudes__bento" aria-label="Galería de Sudestada">
           <figure class="media bento bento--a" data-reveal>
-            <img src="./assets/img/sudestada-mesa.jpg" width="1204" height="803" loading="lazy" decoding="async" alt="Mesa de Sudestada junto a los ventanales, con mantelería oscura y copas.">
+            <img src="./assets/img/sudestada-mesa.webp" width="1204" height="803" loading="lazy" decoding="async" alt="Mesa de Sudestada junto a los ventanales, con mantelería oscura y copas.">
             <figcaption class="micro">La mesa · vista al Buceo</figcaption>
           </figure>
           <figure class="media bento bento--b" data-reveal style="--d:.06s">
-            <img src="./assets/img/sudestada-desayuno.jpg" width="1920" height="1278" loading="lazy" decoding="async" alt="Mesa de desayuno buffet con croissants, waffles, frutas, café y jugo de naranja.">
+            <img src="./assets/img/sudestada-desayuno.webp" width="1920" height="1278" loading="lazy" decoding="async" alt="Mesa de desayuno buffet con croissants, waffles, frutas, café y jugo de naranja.">
             <figcaption class="micro">Desayuno buffet</figcaption>
           </figure>
           <figure class="media bento bento--c" data-reveal style="--d:.12s">
-            <img src="./assets/img/sudestada-croquetas.jpg" width="1920" height="1277" loading="lazy" decoding="async" alt="Croquetas crocantes servidas en sartén de hierro con salsa y una copa de vino blanco.">
+            <img src="./assets/img/sudestada-croquetas.webp" width="1920" height="1277" loading="lazy" decoding="async" alt="Croquetas crocantes servidas en sartén de hierro con salsa y una copa de vino blanco.">
             <figcaption class="micro">Para compartir</figcaption>
           </figure>
           <figure class="media bento bento--d" data-reveal style="--d:.16s">
-            <img src="./assets/img/sudestada-plato.jpg" width="1920" height="1277" loading="lazy" decoding="async" alt="Plato de autor con pollo, vegetales frescos y una copa de vino blanco sobre mantel de papel.">
+            <img src="./assets/img/sudestada-plato.webp" width="1920" height="1277" loading="lazy" decoding="async" alt="Plato de autor con pollo, vegetales frescos y una copa de vino blanco sobre mantel de papel.">
             <figcaption class="micro">Platos de autor</figcaption>
           </figure>
           <figure class="media bento bento--e" data-reveal style="--d:.08s">
-            <img src="./assets/img/sudestada-merienda.jpg" width="1794" height="1346" loading="lazy" decoding="async" alt="Porción de cake de dulce de leche con nueces para la merienda.">
+            <img src="./assets/img/sudestada-merienda.webp" width="1794" height="1346" loading="lazy" decoding="async" alt="Porción de cake de dulce de leche con nueces para la merienda.">
             <figcaption class="micro">Merienda · pastelería</figcaption>
           </figure>
           <figure class="media bento bento--f" data-reveal style="--d:.12s">
-            <img src="./assets/img/sudestada-huevos.jpg" width="1000" height="1333" loading="lazy" decoding="async" alt="Plato con huevos, papas rústicas, vegetales y chimichurri.">
+            <img src="./assets/img/sudestada-huevos.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="Plato con huevos, papas rústicas, vegetales y chimichurri.">
             <figcaption class="micro">Cenas con vista</figcaption>
           </figure>
           <div class="bento-note glass" data-reveal style="--d:.16s">
@@ -371,10 +372,10 @@
             <div class="gal" id="roomGallery">
               <div class="gal__stage media">
                 <div class="gal__slides" id="roomSlides" aria-live="polite">
-                  <img class="gal__img is-active" data-room="0" src="./assets/img/card-estancia.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Habitación Deluxe King con pared naranja, cama king y ventanal con vista a la ciudad.">
-                  <img class="gal__img" data-room="1" src="./assets/img/hab-deluxe-doble.jpg" width="1188" height="790" loading="lazy" decoding="async" alt="Habitación Deluxe Doble con dos camas dobles y ventanal al exterior.">
-                  <img class="gal__img" data-room="2" src="./assets/img/escena-estancia-lens.jpg" width="1920" height="1277" loading="lazy" decoding="async" alt="Suite de dos ambientes con sofá, escritorio, lámpara y vista a la ciudad.">
-                  <img class="gal__img" data-room="3" src="./assets/img/hab-accesible.jpg" width="1920" height="1282" loading="lazy" decoding="async" alt="Habitación accesible con dos camas dobles, escritorio y baño adaptado.">
+                  <img class="gal__img is-active" data-room="0" src="./assets/img/card-estancia.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Habitación Deluxe King con pared naranja, cama king y ventanal con vista a la ciudad.">
+                  <img class="gal__img" data-room="1" src="./assets/img/hab-deluxe-doble.webp" width="1188" height="790" loading="lazy" decoding="async" alt="Habitación Deluxe Doble con dos camas dobles y ventanal al exterior.">
+                  <img class="gal__img" data-room="2" src="./assets/img/escena-estancia-lens.webp" width="1920" height="1277" loading="lazy" decoding="async" alt="Suite de dos ambientes con sofá, escritorio, lámpara y vista a la ciudad.">
+                  <img class="gal__img" data-room="3" src="./assets/img/hab-accesible.webp" width="1920" height="1282" loading="lazy" decoding="async" alt="Habitación accesible con dos camas dobles, escritorio y baño adaptado.">
                 </div>
                 <span class="gal__pill micro" id="roomTag">Deluxe King · 33 m²</span>
                 <div class="gal__caption">
@@ -393,19 +394,19 @@
 
               <div class="gal__thumbs" role="tablist" aria-label="Tipos de habitación">
                 <button class="gal__thumb is-active" type="button" role="tab" id="roomTab0" aria-selected="true" aria-controls="roomSlides" data-room="0">
-                  <span class="gal__thumb-media"><img src="./assets/img/card-estancia.jpg" alt="" loading="lazy" decoding="async"></span>
+                  <span class="gal__thumb-media"><img src="./assets/img/card-estancia.webp" alt="" loading="lazy" decoding="async"></span>
                   <span class="micro">Deluxe King</span>
                 </button>
                 <button class="gal__thumb" type="button" role="tab" id="roomTab1" aria-selected="false" aria-controls="roomSlides" tabindex="-1" data-room="1">
-                  <span class="gal__thumb-media"><img src="./assets/img/hab-deluxe-doble.jpg" alt="" loading="lazy" decoding="async"></span>
+                  <span class="gal__thumb-media"><img src="./assets/img/hab-deluxe-doble.webp" alt="" loading="lazy" decoding="async"></span>
                   <span class="micro">Deluxe Doble</span>
                 </button>
                 <button class="gal__thumb" type="button" role="tab" id="roomTab2" aria-selected="false" aria-controls="roomSlides" tabindex="-1" data-room="2">
-                  <span class="gal__thumb-media"><img src="./assets/img/escena-estancia-lens.jpg" alt="" loading="lazy" decoding="async"></span>
+                  <span class="gal__thumb-media"><img src="./assets/img/escena-estancia-lens.webp" alt="" loading="lazy" decoding="async"></span>
                   <span class="micro">Suite</span>
                 </button>
                 <button class="gal__thumb" type="button" role="tab" id="roomTab3" aria-selected="false" aria-controls="roomSlides" tabindex="-1" data-room="3">
-                  <span class="gal__thumb-media"><img src="./assets/img/hab-accesible.jpg" alt="" loading="lazy" decoding="async"></span>
+                  <span class="gal__thumb-media"><img src="./assets/img/hab-accesible.webp" alt="" loading="lazy" decoding="async"></span>
                   <span class="micro">Accesible</span>
                 </button>
               </div>
@@ -426,7 +427,7 @@
         </header>
 
         <figure class="media well__banner" data-reveal>
-          <img src="./assets/img/escena-piscina-bg.jpg" width="1920" height="931" loading="lazy" decoding="async" alt="Piscina interior climatizada de Hilton Garden Inn Montevideo con deck de madera, salvavidas rojos y ventanales.">
+          <img src="./assets/img/escena-piscina-bg.webp" width="1920" height="931" loading="lazy" decoding="async" alt="Piscina interior climatizada de Hilton Garden Inn Montevideo con deck de madera, salvavidas rojos y ventanales.">
           <figcaption class="glass micro">Piscina interior climatizada · Deck de madera</figcaption>
         </figure>
 
@@ -503,7 +504,7 @@
             </div>
 
             <div class="venue__panel media" id="venuePanel" role="tabpanel" aria-labelledby="tab-orquidea" tabindex="0">
-              <img class="venue__img" id="venueImg" src="./assets/img/salon-orquidea.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Salón Orquídea con montaje de auditorio, sillones y luz natural.">
+              <img class="venue__img" id="venueImg" src="./assets/img/salon-orquidea.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Salón Orquídea con montaje de auditorio, sillones y luz natural.">
               <div class="venue__plate glass">
                 <p class="micro" id="venueMeta">130 / 133 m² · Foyer 100 m²</p>
                 <h3 class="venue__name" id="venueName">Orquídea A &amp; B</h3>
@@ -538,7 +539,7 @@
           <!-- 1 -->
           <article class="promo" data-promo="escapada" data-reveal>
             <div class="promo__media media">
-              <img src="./assets/img/promo-escapada.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Pareja abrazada disfrutando de una escapada romántica.">
+              <img src="./assets/img/promo-escapada.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Pareja abrazada disfrutando de una escapada romántica.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -556,7 +557,7 @@
           <!-- 2 -->
           <article class="promo" data-promo="family" data-reveal style="--d:.06s">
             <div class="promo__media media">
-              <img src="./assets/img/promo-family.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Familia abrazada al atardecer, con una niña pequeña.">
+              <img src="./assets/img/promo-family.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Familia abrazada al atardecer, con una niña pequeña.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -574,7 +575,7 @@
           <!-- 3 -->
           <article class="promo" data-promo="cine" data-reveal style="--d:.12s">
             <div class="promo__media media">
-              <img src="./assets/img/promo-cine.jpg" width="587" height="668" loading="lazy" decoding="async" alt="Balde de pochoclo y vasos de bebida con el logo de Movie.">
+              <img src="./assets/img/promo-cine.webp" width="587" height="668" loading="lazy" decoding="async" alt="Balde de pochoclo y vasos de bebida con el logo de Movie.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -592,7 +593,7 @@
           <!-- 4 -->
           <article class="promo" data-promo="pijamada" data-reveal>
             <div class="promo__media media">
-              <img src="./assets/img/promo-pijamada.jpg" width="1080" height="789" loading="lazy" decoding="async" alt="Madre e hija en pijama sonriendo y abrazadas sobre la cama.">
+              <img src="./assets/img/promo-pijamada.webp" width="1080" height="789" loading="lazy" decoding="async" alt="Madre e hija en pijama sonriendo y abrazadas sobre la cama.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -610,7 +611,7 @@
           <!-- 5 -->
           <article class="promo" data-promo="ladies" data-reveal style="--d:.06s">
             <div class="promo__media media">
-              <img src="./assets/img/promo-ladies.jpg" width="1600" height="1378" loading="lazy" decoding="async" alt="Tres amigas sonriendo en la cama con copas y una tabla de desayuno.">
+              <img src="./assets/img/promo-ladies.webp" width="1600" height="1378" loading="lazy" decoding="async" alt="Tres amigas sonriendo en la cama con copas y una tabla de desayuno.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -628,7 +629,7 @@
           <!-- 6 -->
           <article class="promo" data-promo="bodas" data-reveal style="--d:.12s">
             <div class="promo__media media">
-              <img src="./assets/img/promo-bodas.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Manos de los novios tomadas el día de su boda.">
+              <img src="./assets/img/promo-bodas.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Manos de los novios tomadas el día de su boda.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -647,7 +648,7 @@
           <!-- 7 -->
           <article class="promo" data-promo="quince" data-reveal data-extra hidden>
             <div class="promo__media media">
-              <img src="./assets/img/promo-quince.jpg" width="1600" height="1228" loading="lazy" decoding="async" alt="Tres quinceañeras sonriendo con lentes de sol de colores.">
+              <img src="./assets/img/promo-quince.webp" width="1600" height="1228" loading="lazy" decoding="async" alt="Tres quinceañeras sonriendo con lentes de sol de colores.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -665,7 +666,7 @@
           <!-- 8 -->
           <article class="promo" data-promo="cine-cena" data-reveal style="--d:.06s" data-extra hidden>
             <div class="promo__media media">
-              <img src="./assets/img/sudestada-mesa.jpg" width="1204" height="803" loading="lazy" decoding="async" alt="Mesa del restaurante Sudestada junto a los ventanales.">
+              <img src="./assets/img/sudestada-mesa.webp" width="1204" height="803" loading="lazy" decoding="async" alt="Mesa del restaurante Sudestada junto a los ventanales.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -683,7 +684,7 @@
           <!-- 9 -->
           <article class="promo" data-promo="shop-stay" data-reveal style="--d:.12s" data-extra hidden>
             <div class="promo__media media">
-              <img src="./assets/img/hotel-atardecer.jpg" width="700" height="466" loading="lazy" decoding="async" alt="Fachada de Hilton Garden Inn Montevideo iluminada por el sol del atardecer.">
+              <img src="./assets/img/hotel-atardecer.webp" width="700" height="466" loading="lazy" decoding="async" alt="Fachada de Hilton Garden Inn Montevideo iluminada por el sol del atardecer.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -701,7 +702,7 @@
           <!-- 10 -->
           <article class="promo" data-promo="ladies-cine" data-reveal data-extra hidden>
             <div class="promo__media media">
-              <img src="./assets/img/promo-ladies.jpg" width="1600" height="1378" loading="lazy" decoding="async" alt="Amigas brindando en la habitación durante una escapada.">
+              <img src="./assets/img/promo-ladies.webp" width="1600" height="1378" loading="lazy" decoding="async" alt="Amigas brindando en la habitación durante una escapada.">
               <span class="promo__pill micro">Alojamiento</span>
             </div>
             <div class="promo__body">
@@ -727,7 +728,7 @@
         <!-- Fiestas de fin de año -->
         <div class="fiestas" role="group" aria-labelledby="fiestasTitle" data-reveal>
           <div class="fiestas__art">
-            <img src="./assets/img/promo-fiestas.jpg" width="676" height="849" loading="lazy" decoding="async" alt="Copas de espumante brindando en una mesa de fiesta.">
+            <img src="./assets/img/promo-fiestas.webp" width="676" height="849" loading="lazy" decoding="async" alt="Copas de espumante brindando en una mesa de fiesta.">
             <div class="fiestas__art-copy">
               <p class="micro">Navidad &amp; Año Nuevo · Diciembre 2026</p>
               <h2 class="fiestas__title" id="fiestasTitle">Las fiestas se viven<br><em>en Hilton.</em></h2>
@@ -894,11 +895,11 @@
 
           <div class="ubi__media" data-reveal style="--d:.1s">
             <figure class="media ubi__fig ubi__fig--main">
-              <img src="./assets/img/rambla.jpg" width="1920" height="1008" loading="lazy" decoding="async" alt="Playa de la Rambla de Montevideo con la ciudad de fondo.">
+              <img src="./assets/img/rambla.webp" width="1920" height="1008" loading="lazy" decoding="async" alt="Playa de la Rambla de Montevideo con la ciudad de fondo.">
               <figcaption class="glass micro">La Rambla · a 200 metros del hotel</figcaption>
             </figure>
             <figure class="media ubi__fig ubi__fig--small">
-              <img src="./assets/img/hotel-ingreso.jpg" width="800" height="532" loading="lazy" decoding="async" alt="Ingreso vidriado del hotel iluminado al anochecer.">
+              <img src="./assets/img/hotel-ingreso.webp" width="800" height="532" loading="lazy" decoding="async" alt="Ingreso vidriado del hotel iluminado al anochecer.">
               <figcaption class="glass micro">Ingreso · Av. Bonavita 1315</figcaption>
             </figure>
           </div>
@@ -1023,7 +1024,7 @@
               </ul>
             </div>
             <figure class="media resv__fig">
-              <img src="./assets/img/promo-restaurant.jpg" width="677" height="849" loading="lazy" decoding="async" alt="Mesa servida con platos y copas en Sudestada.">
+              <img src="./assets/img/promo-restaurant.webp" width="677" height="849" loading="lazy" decoding="async" alt="Mesa servida con platos y copas en Sudestada.">
               <figcaption class="glass">
                 <p class="micro">Sudestada · 2º piso</p>
                 <p class="resv__fig-t">“Somos Hilton,<br>somos <em>hospitalidad.</em>”</p>
@@ -1102,7 +1103,7 @@
 
       <div class="collection__cards" id="collectionCards">
         <button class="col-card" type="button" data-scene="0" style="--i:0" aria-label="Abrir escena El hotel: Montevideo">
-          <img class="col-card__img" src="./assets/img/card-montevideo.jpg" width="667" height="1001" loading="lazy" decoding="async" alt="Fachada nocturna de Hilton Garden Inn Montevideo con su cartel iluminado.">
+          <img class="col-card__img" src="./assets/img/card-montevideo.webp" width="667" height="1001" loading="lazy" decoding="async" alt="Fachada nocturna de Hilton Garden Inn Montevideo con su cartel iluminado.">
           <span class="col-card__shade" aria-hidden="true"></span>
           <span class="col-card__top">
             <span class="col-card__pill micro">El hotel</span>
@@ -1119,7 +1120,7 @@
         </button>
 
         <button class="col-card" type="button" data-scene="1" style="--i:1" aria-label="Abrir escena Sudestada: restaurante y bar">
-          <img class="col-card__img" src="./assets/img/card-sudestada.jpg" width="1300" height="1954" loading="lazy" decoding="async" alt="Plato de autor en sartén de hierro con una copa de vino en Sudestada.">
+          <img class="col-card__img" src="./assets/img/card-sudestada.webp" width="1300" height="1954" loading="lazy" decoding="async" alt="Plato de autor en sartén de hierro con una copa de vino en Sudestada.">
           <span class="col-card__shade" aria-hidden="true"></span>
           <span class="col-card__top">
             <span class="col-card__pill micro">Gastronomía</span>
@@ -1136,7 +1137,7 @@
         </button>
 
         <button class="col-card" type="button" data-scene="2" style="--i:2" aria-label="Abrir escena Estancia: habitaciones y suites">
-          <img class="col-card__img" src="./assets/img/card-estancia.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Habitación Deluxe King con pared naranja, cama king y ventanal con vista a la ciudad.">
+          <img class="col-card__img" src="./assets/img/card-estancia.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Habitación Deluxe King con pared naranja, cama king y ventanal con vista a la ciudad.">
           <span class="col-card__shade" aria-hidden="true"></span>
           <span class="col-card__top">
             <span class="col-card__pill micro">Habitaciones</span>
@@ -1153,7 +1154,7 @@
         </button>
 
         <button class="col-card" type="button" data-scene="3" style="--i:3" aria-label="Abrir escena Piscina: bienestar">
-          <img class="col-card__img" src="./assets/img/card-piscina.jpg" width="1920" height="931" loading="lazy" decoding="async" alt="Piscina cubierta climatizada con deck de madera y salvavidas rojos.">
+          <img class="col-card__img" src="./assets/img/card-piscina.webp" width="1920" height="931" loading="lazy" decoding="async" alt="Piscina cubierta climatizada con deck de madera y salvavidas rojos.">
           <span class="col-card__shade" aria-hidden="true"></span>
           <span class="col-card__top">
             <span class="col-card__pill micro">Bienestar</span>
@@ -1191,7 +1192,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
       </button>
       <div class="modal__media media">
-        <img id="promoImg" src="./assets/img/promo-escapada.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="">
+        <img id="promoImg" src="./assets/img/promo-escapada.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="">
         <span class="promo__pill micro" id="promoCat">Alojamiento</span>
       </div>
       <div class="modal__body">
@@ -1224,7 +1225,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         </button>
       </header>
-      <video id="filmVideo" controls playsinline preload="metadata" poster="./assets/video/hgi-pelicula-poster.jpg" width="1280" height="720">
+      <video id="filmVideo" controls playsinline preload="none" width="1280" height="720">
         <source src="./assets/video/hgi-pelicula.mp4" type="video/mp4">
         Tu navegador no puede reproducir este video. <a href="./assets/video/hgi-pelicula.mp4">Descargalo acá</a>.
       </video>
@@ -1232,7 +1233,8 @@
     </div>
   </dialog>
 
-  <script src="./assets/js/app.js?v=20261218c" defer></script>
-  <script src="./assets/js/bg.js?v=20261218c" defer></script>
+  <script src="./assets/js/app.js?v=20261218e" defer></script>
+  <script src="./assets/js/bg.js?v=20261218e" defer></script>
+  <script src="./assets/js/effects.js?v=20261218e" defer></script>
 </body>
 </html>

@@ -160,6 +160,20 @@ a { color: inherit; }
     radial-gradient(46% 40% at 86% 88%, rgba(216, 167, 107, 0.055), transparent 66%);
 }
 main { position: relative; z-index: 1; }
+.bg-pointer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 680px;
+  height: 680px;
+  margin: -340px 0 0 -340px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side, rgba(185, 212, 238, 0.125) 0%, rgba(185, 212, 238, 0.05) 36%, rgba(185, 212, 238, 0) 100%);
+  transform: translate3d(60vw, 42vh, 0);
+  will-change: transform;
+}
 
 /* ---------- Utilidades tipográficas ---------- */
 .wrap {
@@ -274,8 +288,8 @@ main { position: relative; z-index: 1; }
 .glass {
   border: 1px solid rgba(242, 238, 229, 0.14);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.04));
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+  backdrop-filter: blur(10px) saturate(1.08);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 
@@ -428,8 +442,8 @@ html:not(.js) .intro { display: none; }
   padding-block: 10px;
   border-bottom-color: var(--line-soft);
   background: rgba(10, 12, 16, 0.74);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
-  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
 }
 .chrome__progress {
   position: absolute;
@@ -627,12 +641,18 @@ body[data-scene="piscina"] .stage__veil {
   pointer-events: none;
 }
 .orbit__disc { position: absolute; inset: 0; }
-.orbit__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.orbit__spin {
-  transform-origin: 100px 100px;
-  transform-box: view-box;
+.orbit__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 50%;
   animation: orbitSpin 110s linear infinite;
+  will-change: transform;
 }
+.orbit__spin { transform-origin: 100px 100px; transform-box: view-box; }
+.stage.is-offscreen .orbit__svg { animation-play-state: paused; }
 .orbit__text {
   fill: rgba(243, 239, 230, 0.64);
   font-family: var(--ui);
@@ -681,7 +701,7 @@ body[data-scene="piscina"] .stage__veil {
   opacity: 0;
   transform: scale(1.07);
   filter: brightness(0.84) saturate(1.04) contrast(1.02);
-  transition: opacity 0.9s ease, transform 1.5s var(--ease);
+  transition: opacity 0.72s ease, transform 1.25s var(--ease);
 }
 .lens__img.is-on { opacity: 1; transform: scale(1); }
 .lens__gloss {
@@ -795,27 +815,23 @@ body[data-scene="piscina"] .stage__veil {
 .stage__detail:focus-visible .stage__detail-line { background: var(--sky); transform: scaleX(1.18); }
 
 .stage__content [data-st] {
-  transition: opacity 0.75s var(--ease) 0.1s, transform 0.95s var(--ease) 0.1s, filter 0.75s ease 0.1s;
+  transition: opacity 0.55s var(--ease) 0.06s, transform 0.72s var(--ease) 0.06s;
 }
-.stage__content [data-st="tagline"] { transition-delay: 0.2s; }
-.stage__content [data-st="specs"] { transition-delay: 0.27s; }
-.stage__content [data-st="detail"] { transition-delay: 0.36s; }
+.stage__content [data-st="tagline"] { transition-delay: 0.13s; }
+.stage__content [data-st="specs"] { transition-delay: 0.19s; }
+.stage__content [data-st="detail"] { transition-delay: 0.26s; }
 .stage__content.is-swapping [data-st] {
   opacity: 0;
-  transform: translate3d(0, -18px, 0);
-  filter: blur(8px);
-  transition: opacity 0.32s ease, transform 0.32s ease, filter 0.32s ease;
+  transform: translate3d(0, -14px, 0);
+  transition: opacity 0.24s ease, transform 0.24s ease;
   transition-delay: 0s;
 }
-.stage__content.is-swapping .stage__title { letter-spacing: 0.15em; }
 .stage__content.is-entering [data-st] {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  filter: blur(8px);
+  transform: translate3d(0, 18px, 0);
   transition: none;
 }
-.stage__content.is-entering .stage__title { letter-spacing: 0.055em; }
-.stage__title { transition: opacity 0.75s var(--ease), transform 0.95s var(--ease), letter-spacing 0.9s var(--ease), filter 0.75s ease; }
+.stage__title { transition: opacity 0.55s var(--ease), transform 0.72s var(--ease); }
 
 /* Pie del escenario */
 .stage__foot {
@@ -983,16 +999,16 @@ body[data-scene="piscina"] .stage__veil {
 /* ---------- Animaciones de aparición ---------- */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.95s var(--ease) var(--d, 0s);
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.85s var(--ease) var(--d, 0s);
 }
 [data-reveal].in { opacity: 1; transform: none; }
 html:not(.js) [data-reveal] { opacity: 1; transform: none; }
 
 figure[data-reveal] img,
 .promo[data-reveal] .promo__media img {
-  scale: 1.06;
-  transition: scale 1.6s var(--ease) var(--d, 0s), transform 1.3s var(--ease), filter 0.6s ease;
+  scale: 1.055;
+  transition: scale 1.35s var(--ease) var(--d, 0s), transform 1.3s var(--ease), filter 0.6s ease;
 }
 figure[data-reveal].in img,
 .promo[data-reveal].in .promo__media img { scale: 1; }
@@ -1633,8 +1649,8 @@ figure[data-reveal].in img,
   border-radius: clamp(18px, 1.8vw, 24px);
   overflow: hidden;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.014));
-  transition: translate 0.55s var(--ease), border-color 0.4s ease, box-shadow 0.55s var(--ease),
-    opacity 0.9s var(--ease) var(--d, 0s), transform 0.95s var(--ease) var(--d, 0s);
+  transition: translate 0.45s var(--ease), border-color 0.3s ease, box-shadow 0.45s var(--ease),
+    opacity 0.8s var(--ease) var(--d, 0s), transform 0.85s var(--ease) var(--d, 0s);
 }
 .promo:hover { translate: 0 -6px; border-color: rgba(185, 212, 238, 0.42); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35); }
 .promo:focus-within { border-color: var(--sky); }
@@ -2336,7 +2352,7 @@ figure[data-reveal].in img,
   text-align: left;
   cursor: pointer;
   isolation: isolate;
-  transition: translate 0.55s var(--ease), border-color 0.4s ease, box-shadow 0.55s var(--ease);
+  transition: translate 0.45s var(--ease), border-color 0.3s ease, box-shadow 0.45s var(--ease);
 }
 .collection.is-open .col-card { animation: colCardIn 0.85s var(--ease) both; animation-delay: calc(0.12s + var(--i) * 0.07s); }
 @keyframes colCardIn {
@@ -2351,7 +2367,7 @@ figure[data-reveal].in img,
   width: 100%; height: 100%;
   object-fit: cover;
   scale: 1.02;
-  transition: scale 1.2s var(--ease), filter 0.6s ease;
+  transition: scale 1s var(--ease), filter 0.6s ease;
 }
 .col-card:hover .col-card__img, .col-card:focus-visible .col-card__img { scale: 1.09; }
 .col-card__shade {
@@ -2789,6 +2805,229 @@ dialog.modal[open]::backdrop { animation: backdropIn 0.45s ease both; }
 }
 
 /* ==========================================================================
+   EFECTOS INTERACTIVOS · portados a vanilla desde React Bits (reactbits.dev)
+   Referencias: SpecularButton, StarBorder, Magnet, SpotlightCard, GlareHover,
+   ClickSpark y CountUp (MIT + Commons Clause, David Haz).
+   Optimizado: capas estáticas movidas con transform (sin repintar gradientes
+   ni usar mix-blend-mode/blur), animaciones pausadas fuera de pantalla.
+   ========================================================================== */
+@property --rb-spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* --- Botones, pills y círculos: anillo especular + brillo + arco de luz --- */
+.fx-spec {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.fx-spec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spec, 0);
+  transition: opacity 0.28s ease;
+  background: conic-gradient(from var(--ang, 0deg) at 50% 50%,
+    rgba(255, 255, 255, 0.96) 0deg,
+    rgba(214, 230, 247, 0.62) 8deg,
+    rgba(185, 212, 238, 0) 25deg,
+    rgba(185, 212, 238, 0) 162deg,
+    rgba(255, 255, 255, 0.34) 174deg,
+    rgba(255, 255, 255, 0.34) 186deg,
+    rgba(185, 212, 238, 0) 198deg,
+    rgba(185, 212, 238, 0) 335deg,
+    rgba(214, 230, 247, 0.62) 352deg,
+    rgba(255, 255, 255, 0.96) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.btn--sky.fx-spec::before {
+  background: conic-gradient(from var(--ang, 0deg) at 50% 50%,
+    rgba(255, 255, 255, 1) 0deg,
+    rgba(255, 255, 255, 0.55) 9deg,
+    rgba(255, 255, 255, 0) 28deg,
+    rgba(255, 255, 255, 0) 160deg,
+    rgba(255, 255, 255, 0.42) 174deg,
+    rgba(255, 255, 255, 0.42) 186deg,
+    rgba(255, 255, 255, 0) 200deg,
+    rgba(255, 255, 255, 0) 334deg,
+    rgba(255, 255, 255, 0.55) 352deg,
+    rgba(255, 255, 255, 1) 360deg);
+}
+.fx-sheen {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  z-index: 2;
+  display: block;
+  width: 46%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.14) 26%, rgba(255, 255, 255, 0.56) 50%, rgba(255, 255, 255, 0.14) 74%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  transform: translateX(-150%) skewX(-18deg);
+  will-change: transform, opacity;
+}
+.fx-star {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  padding: 1.4px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--rb-spin),
+    rgba(185, 212, 238, 0) 0deg,
+    rgba(185, 212, 238, 0) 282deg,
+    rgba(185, 212, 238, 0.4) 320deg,
+    rgba(214, 230, 247, 0.98) 345deg,
+    #ffffff 355deg,
+    rgba(255, 255, 255, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: rbStarSpin 6.2s linear infinite;
+  animation-play-state: paused;
+}
+.fx-star.is-spinning { animation-play-state: running; }
+@keyframes rbStarSpin { to { --rb-spin: 360deg; } }
+.btn:active { transform: translateY(0) scale(0.97); }
+
+/* --- SpotlightCard · luz y borde que siguen al puntero (capas compuestas) --- */
+.rb-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rb-spot__fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: var(--so, 0);
+  pointer-events: none;
+}
+.rb-spot__fill::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 620px;
+  height: 620px;
+  margin: -310px 0 0 -310px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgba(185, 212, 238, 0.25) 0%, rgba(185, 212, 238, 0.1) 38%, rgba(185, 212, 238, 0) 100%);
+  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+  will-change: transform;
+}
+.rb-spot__edge {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: var(--so, 0);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.rb-spot__edge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgba(226, 238, 250, 0.95) 0%, rgba(185, 212, 238, 0.5) 32%, rgba(185, 212, 238, 0) 70%);
+  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+  will-change: transform;
+}
+
+/* --- GlareHover · destello diagonal al entrar --- */
+.rb-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: block;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rb-glare i {
+  position: absolute;
+  top: -35%;
+  bottom: -35%;
+  left: 0;
+  display: block;
+  width: 36%;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(242, 238, 229, 0) 0%, rgba(242, 238, 229, 0.08) 22%, rgba(242, 238, 229, 0.34) 46%, rgba(185, 212, 238, 0.46) 52%, rgba(242, 238, 229, 0.34) 58%, rgba(242, 238, 229, 0.08) 78%, rgba(242, 238, 229, 0) 100%);
+  transform: translateX(-170%) skewX(-16deg);
+  will-change: transform, opacity;
+}
+
+/* --- ClickSpark · chispas al hacer clic --- */
+.fx-sparks {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* --- CountUp · cifras tabulares para que no salten --- */
+.stat__digits { font-variant-numeric: tabular-nums; }
+
+/* --- Mobile: sin backdrop-filter (blur) para scroll más fluido --- */
+@media (max-width: 720px) {
+  .glass,
+  .chrome.is-scrolled,
+  .hotel__badge,
+  .gal__pill,
+  .venue__plate,
+  .promo__pill,
+  .col-card__pill,
+  .round--glass,
+  .modal__close,
+  .hotel__fig--main figcaption,
+  .ubi__fig--small figcaption {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .glass { background: linear-gradient(160deg, rgba(24, 29, 37, 0.92), rgba(15, 19, 25, 0.86)); }
+  .chrome.is-scrolled { background: rgba(10, 12, 16, 0.95); }
+  .hotel__badge, .venue__plate, .round--glass, .modal__close { background-color: rgba(12, 16, 21, 0.86); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-sheen, .fx-star, .rb-spot, .rb-glare, .fx-sparks { display: none !important; }
+  .fx-spec::before { display: none !important; }
+}
+
+/* ==========================================================================
    MOVIMIENTO REDUCIDO Y FALLBACKS
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -2804,7 +3043,8 @@ dialog.modal[open]::backdrop { animation: backdropIn 0.45s ease both; }
   .intro { display: none !important; }
   [data-reveal], [data-reveal].in { opacity: 1 !important; transform: none !important; }
   figure[data-reveal] img, .promo[data-reveal] .promo__media img { scale: 1 !important; }
-  .orbit__spin { animation: none !important; transform: none !important; }
+  .orbit__svg { animation: none !important; }
+  .orbit__spin { transform: none !important; }
   .stage__scroll-ico::after { display: none; }
   .stage__layer.is-base { transform: scale(1.02); }
   .collection.is-open .col-card { animation: none !important; opacity: 1 !important; transform: none !important; }

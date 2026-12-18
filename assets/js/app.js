@@ -35,8 +35,8 @@
       tagline: 'El hotel · Buceo, Uruguay',
       specs: '172 habitaciones & suites · a 200 m de la Rambla · desde US$ 149',
       detail: '#hotel',
-      bg: img('escena-montevideo-bg.jpg'),
-      lens: img('escena-montevideo-lens.jpg'),
+      bg: img('escena-montevideo-bg.webp'),
+      lens: img('escena-montevideo-lens.webp'),
       lensCap: 'Fachada · mediodía',
       announce: 'Escena 1 de 4: Montevideo. El hotel Hilton Garden Inn en el Buceo.'
     },
@@ -46,8 +46,8 @@
       tagline: 'Restaurante & bar · 2º piso',
       specs: 'Cocina uruguaya e internacional · desayuno, almuerzo, té y cena · room service',
       detail: '#sudestada',
-      bg: img('escena-sudestada-bg.jpg'),
-      lens: img('escena-sudestada-lens.jpg'),
+      bg: img('escena-sudestada-bg.webp'),
+      lens: img('escena-sudestada-lens.webp'),
       lensCap: 'Servicio de té · 16 a 19 h',
       announce: 'Escena 2 de 4: Sudestada. Restaurante y bar en el segundo piso.'
     },
@@ -57,8 +57,8 @@
       tagline: 'Habitaciones & suites',
       specs: '33 y 65 m² · cama King o dos camas dobles · vista abierta · Wi-Fi sin cargo',
       detail: '#estancia',
-      bg: img('escena-estancia-bg.jpg'),
-      lens: img('escena-estancia-lens.jpg'),
+      bg: img('escena-estancia-bg.webp'),
+      lens: img('escena-estancia-lens.webp'),
       lensCap: 'Suite · living con vista',
       announce: 'Escena 3 de 4: Estancia. Habitaciones Deluxe y suites con vista.'
     },
@@ -68,8 +68,8 @@
       tagline: 'Bienestar · piscina cubierta & gimnasio',
       specs: 'Piscina interior climatizada · fitness center · day use con té · deck de madera',
       detail: '#bienestar',
-      bg: img('escena-piscina-bg.jpg'),
-      lens: img('escena-piscina-lens.jpg'),
+      bg: img('escena-piscina-bg.webp'),
+      lens: img('escena-piscina-lens.webp'),
       lensCap: 'Después del agua · el té',
       announce: 'Escena 4 de 4: Piscina. Piscina interior climatizada, fitness center y la Rambla a 200 metros.'
     }
@@ -153,8 +153,8 @@
     if (!stageBase || prefersReduced()) return;
     if (kbAnim) { try { kbAnim.cancel(); } catch (e) {} kbAnim = null; }
     kbAnim = stageBase.animate(
-      [{ transform: 'scale(1.105)' }, { transform: 'scale(1.018)' }],
-      { duration: 16000, easing: 'cubic-bezier(0.16, 0.6, 0.2, 1)', fill: 'forwards' }
+      [{ transform: 'scale(1.095)' }, { transform: 'scale(1.025)' }],
+      { duration: 20000, easing: 'cubic-bezier(0.16, 0.6, 0.2, 1)', fill: 'forwards' }
     );
   }
 
@@ -172,7 +172,7 @@
       lensCapTimer = window.setTimeout(function () {
         lensCap.textContent = scene.lensCap;
         lensCap.classList.remove('is-off');
-      }, prefersReduced() ? 0 : 430);
+      }, prefersReduced() ? 0 : 360);
     }
   }
 
@@ -243,7 +243,7 @@
       applySceneText(scene);
       void stageContent.offsetWidth;
       stageContent.classList.remove('is-entering');
-    }, 310);
+    }, 250);
 
     /* Capa entrante: se revela con un círculo desde el origen */
     stageIn.style.backgroundImage = 'url("' + scene.bg + '")';
@@ -263,10 +263,10 @@
           { clipPath: 'circle(0px at ' + ox + 'px ' + oy + 'px)' },
           { clipPath: 'circle(' + radius + 'px at ' + ox + 'px ' + oy + 'px)' }
         ],
-        { duration: 1050, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' }
+        { duration: 950, easing: 'cubic-bezier(0.68, 0, 0.2, 1)', fill: 'forwards' }
       );
       layerAnim.onfinish = finalize;
-      window.setTimeout(finalize, 1300);
+      window.setTimeout(finalize, 1180);
     } else {
       window.setTimeout(finalize, 60);
     }
@@ -283,7 +283,8 @@
     var warmScenes = function () {
       SCENES.forEach(function (s) { [s.bg, s.lens].forEach(function (src) { var im = new Image(); im.src = src; }); });
     };
-    window.setTimeout(warmScenes, 900);
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warmScenes, { timeout: 2800 });
+    else window.setTimeout(warmScenes, 1800);
 
     dots.forEach(function (d) {
       d.addEventListener('click', function () { setScene(parseInt(d.dataset.scene, 10)); });
@@ -337,10 +338,10 @@
         tx = Math.sin(ts * 0.00026) * 0.5;
         ty = Math.cos(ts * 0.00021) * 0.36;
       }
-      ls.x += (tx - ls.x) * 0.075;
-      ls.y += (ty - ls.y) * 0.075;
-      var ampX = Math.min(38, stage.offsetWidth * 0.028);
-      var ampY = Math.min(26, stage.offsetHeight * 0.03);
+      ls.x += (tx - ls.x) * 0.09;
+      ls.y += (ty - ls.y) * 0.09;
+      var ampX = Math.min(34, stage.offsetWidth * 0.026);
+      var ampY = Math.min(23, stage.offsetHeight * 0.028);
       stageLens.style.setProperty('--lx', (ls.x * ampX).toFixed(2) + 'px');
       stageLens.style.setProperty('--ly', (ls.y * ampY).toFixed(2) + 'px');
       window.requestAnimationFrame(lensLoop);
@@ -364,6 +365,8 @@
       new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           ls.visible = en.isIntersecting;
+          stage.classList.toggle('is-offscreen', !ls.visible);
+          if (kbAnim && !prefersReduced()) { if (ls.visible) kbAnim.play(); else kbAnim.pause(); }
           if (ls.visible) startLens(); else stopLens();
         });
       }, { threshold: 0.04 }).observe(stage);
@@ -584,7 +587,7 @@
      ========================================================================== */
   var VENUES = {
     orquidea: {
-      img: img('salon-orquidea.jpg'), w: 1600, h: 1200,
+      img: img('salon-orquidea.webp'), w: 1600, h: 1200,
       alt: 'Salón Orquídea con montaje de auditorio, sillones y luz natural.',
       meta: '130 / 133 m² · Foyer 100 m²',
       name: 'Orquídea A & B',
@@ -592,7 +595,7 @@
       caps: [['96', 'Banquete'], ['130', 'Auditorio'], ['150', 'Cóctel'], ['50', 'En U']]
     },
     jazmin: {
-      img: img('salon-jazmin.jpg'), w: 1920, h: 1277,
+      img: img('salon-jazmin.webp'), w: 1920, h: 1277,
       alt: 'Sala Jazmín con mesas de trabajo, sillas y ventanales al exterior.',
       meta: '60 m² · Foyer 60 m²',
       name: 'Jazmín',
@@ -600,7 +603,7 @@
       caps: [['36', 'Mesas redondas'], ['32', 'Auditorio'], ['50', 'Escuela'], ['27', 'En U']]
     },
     fresia: {
-      img: img('salon-fresia.jpg'), w: 1300, h: 528,
+      img: img('salon-fresia.webp'), w: 1300, h: 528,
       alt: 'Sala Fresia con mesa de reuniones, sillas rojas y ventanales.',
       meta: '60 m² · Luz natural',
       name: 'Fresia',
@@ -608,7 +611,7 @@
       caps: [['15', 'En U'], ['20', 'En O']]
     },
     aleli: {
-      img: img('salon-aleli.jpg'), w: 1920, h: 1277,
+      img: img('salon-aleli.webp'), w: 1920, h: 1277,
       alt: 'Sala Alelí con mesa de directorio, sillas ergonómicas y luz natural.',
       meta: '60 m² · Foyer 60 m²',
       name: 'Alelí',
@@ -675,7 +678,7 @@
      ========================================================================== */
   var PROMOS = {
     escapada: {
-      cat: 'Alojamiento', img: img('promo-escapada.jpg'), alt: 'Pareja abrazada disfrutando de una escapada romántica.',
+      cat: 'Alojamiento', img: img('promo-escapada.webp'), alt: 'Pareja abrazada disfrutando de una escapada romántica.',
       tag: 'Una noche de descanso y relax', name: 'Escapada para dos', priceLabel: 'Desde', price: 'US$ 264',
       desc: 'Una noche en habitación Deluxe King para dos personas con cena de dos pasos en Sudestada, desayuno buffet, piscina climatizada y parking.',
       includes: [
@@ -689,7 +692,7 @@
       cond: 'Upgrade a Suite por US$ 70 adicionales. Precios finales; para residentes uruguayos se suma 10% de IVA en compras entre el 15/11 y el 20/4. Voucher sin descuento: 3 meses de validez.'
     },
     family: {
-      cat: 'Alojamiento', img: img('promo-family.jpg'), alt: 'Familia abrazada al atardecer, con una niña pequeña.',
+      cat: 'Alojamiento', img: img('promo-family.webp'), alt: 'Familia abrazada al atardecer, con una niña pequeña.',
       tag: 'Escapate en familia', name: 'Family Plan', priceLabel: 'Desde', price: 'US$ 231',
       desc: 'Una noche en habitación double double para 2 adultos y 2 menores de hasta 12 años, con desayuno, entradas de cine, piscina, fitness y parking.',
       includes: [
@@ -704,7 +707,7 @@
       cond: 'IVA incluido. Una noche máximo; consultá noches adicionales a reservas.hgimvd@hilton.com. Sujeto a disponibilidad.'
     },
     cine: {
-      cat: 'Alojamiento', img: img('promo-cine.jpg'), alt: 'Balde de pochoclo y vasos de bebida con el logo de Movie.',
+      cat: 'Alojamiento', img: img('promo-cine.webp'), alt: 'Balde de pochoclo y vasos de bebida con el logo de Movie.',
       tag: 'Una escapada de película', name: 'Cine & Estadía para 2', priceLabel: 'Desde', price: 'US$ 176',
       desc: 'Una noche distinta para sorprender a tu pareja: entradas de cine en Movie, refrescos y pop, alojamiento en Deluxe King, desayuno, piscina y parking.',
       includes: [
@@ -717,7 +720,7 @@
       cond: 'Válido viernes, sábados y domingos; máximo 1 noche. No aplica para la primera semana de estreno indicada por el hotel (16 al 23 de diciembre); sí desde el 24 de diciembre. Voucher sin descuento: 3 meses de validez.'
     },
     pijamada: {
-      cat: 'Alojamiento', img: img('promo-pijamada.jpg'), alt: 'Madre e hija en pijama sonriendo y abrazadas sobre la cama.',
+      cat: 'Alojamiento', img: img('promo-pijamada.webp'), alt: 'Madre e hija en pijama sonriendo y abrazadas sobre la cama.',
       tag: 'Una noche de diversión asegurada', name: 'Experiencia Pijamada', priceLabel: 'Desde', price: 'US$ 440',
       desc: 'Habitaciones conectadas para hasta 4 niños (menores de 12 años) y 1 adulto, con cena, desayuno, una hora de piscina y parking.',
       includes: [
@@ -731,7 +734,7 @@
       cond: 'IVA incluido. Huéspedes adicionales desde US$ 49. Todos los menores deben presentar documento de identidad. No cancelable; cambio de fecha avisando 24 h antes.'
     },
     ladies: {
-      cat: 'Alojamiento', img: img('promo-ladies.jpg'), alt: 'Tres amigas sonriendo en la cama con copas y una tabla de desayuno.',
+      cat: 'Alojamiento', img: img('promo-ladies.webp'), alt: 'Tres amigas sonriendo en la cama con copas y una tabla de desayuno.',
       tag: 'Pasá una noche de amigas increíble', name: 'Ladies Night', priceLabel: 'Desde', price: 'US$ 385',
       desc: 'Habitación doble para hasta 4 amigas o habitaciones conectadas, tapeo o servicio de té completo, mascarillas Onérique, desayuno, piscina y parking.',
       includes: [
@@ -747,7 +750,7 @@
       cond: 'IVA incluido. Huésped extra +US$ 96. Voucher sin descuento: 3 meses de validez. No cancelable; cambio de fecha avisando 24 h antes.'
     },
     bodas: {
-      cat: 'Alojamiento', img: img('promo-bodas.jpg'), alt: 'Manos de los novios tomadas el día de su boda.',
+      cat: 'Alojamiento', img: img('promo-bodas.webp'), alt: 'Manos de los novios tomadas el día de su boda.',
       tag: 'Hacemos que esa noche sea inolvidable', name: 'Paquete Bodas', priceLabel: 'Desde', price: 'US$ 275',
       desc: 'Habitación Deluxe o Suite con té para dos, chocolates y espumante de cortesía, desayuno y late check out hasta las 14 h.',
       includes: [
@@ -760,7 +763,7 @@
       cond: 'IVA incluido. No reembolsable. No combinable con otras promociones. Sujeto a disponibilidad. No cancelable; cambio de fecha avisando 24 h antes.'
     },
     quince: {
-      cat: 'Alojamiento', img: img('promo-quince.jpg'), alt: 'Tres quinceañeras sonriendo con lentes de sol de colores.',
+      cat: 'Alojamiento', img: img('promo-quince.webp'), alt: 'Tres quinceañeras sonriendo con lentes de sol de colores.',
       tag: 'La magia de tus 15 comienza en Hilton', name: 'Paquete Quinceañera', priceLabel: 'Desde', price: 'US$ 209',
       desc: 'Habitación Deluxe o Suite, day use, merienda para 5 personas, piscina climatizada y fitness. Y la posibilidad de sacar fotos en las instalaciones del hotel.',
       includes: [
@@ -773,7 +776,7 @@
       cond: 'IVA incluido. No reembolsable. No combinable con otras promociones. Sujeto a disponibilidad.'
     },
     'cine-cena': {
-      cat: 'Alojamiento', img: img('sudestada-mesa.jpg'), alt: 'Mesa del restaurante Sudestada junto a los ventanales.',
+      cat: 'Alojamiento', img: img('sudestada-mesa.webp'), alt: 'Mesa del restaurante Sudestada junto a los ventanales.',
       tag: 'Una escapada de película completa', name: 'Cine + Cena + Estadía para 2', priceLabel: 'Desde', price: 'US$ 270',
       desc: 'Dos entradas de cine con pop y bebidas, cena de dos pasos en Sudestada, noche en habitación Deluxe para dos, desayuno, piscina y parking.',
       includes: [
@@ -786,7 +789,7 @@
       cond: 'Cierre del restaurante: 22:30 h. Máximo 1 noche. No aplica para la primera semana de estreno indicada por el hotel (16 al 23 de diciembre); sí desde el 24 de diciembre. Voucher sin descuento: 3 meses de validez.'
     },
     'shop-stay': {
-      cat: 'Alojamiento', img: img('hotel-atardecer.jpg'), alt: 'Fachada de Hilton Garden Inn Montevideo iluminada por el sol del atardecer.',
+      cat: 'Alojamiento', img: img('hotel-atardecer.webp'), alt: 'Fachada de Hilton Garden Inn Montevideo iluminada por el sol del atardecer.',
       tag: 'Compras navideñas y una noche de descanso', name: 'SHOP & STAY', priceLabel: 'Desde', price: 'US$ 149',
       desc: 'La combinación perfecta para diciembre: una noche en habitación Deluxe para 2 personas, con desayuno, parking, regalo de Montevideo Shopping y late check out hasta las 17 h.',
       includes: [
@@ -799,7 +802,7 @@
       cond: 'IVA incluido. Válido únicamente del 11 al 24 de diciembre de 2026. No cancelable; cambio de fecha avisando 24 h antes. Coordiná tu fecha con reservas.hgimvd@hilton.com.'
     },
     'ladies-cine': {
-      cat: 'Alojamiento', img: img('promo-ladies.jpg'), alt: 'Amigas brindando en la habitación durante una escapada.',
+      cat: 'Alojamiento', img: img('promo-ladies.webp'), alt: 'Amigas brindando en la habitación durante una escapada.',
       tag: 'Ladies Night con función de cine', name: 'Ladies Night + Cine', priceLabel: 'Desde', price: 'US$ 476',
       desc: 'La experiencia Ladies Night completa con una salida de cine: alojamiento para el grupo, tapeo o servicio de té, desayuno, piscina y parking.',
       includes: [
@@ -812,7 +815,7 @@
       cond: 'Precio publicado por el hotel en su tienda online. IVA incluido. No cancelable; cambio de fecha avisando 24 h antes. Consultá condiciones completas al reservar.'
     },
     dayuse: {
-      cat: 'Gastronomía', img: img('card-piscina.jpg'), alt: 'Piscina cubierta climatizada con deck de madera y salvavidas rojos.',
+      cat: 'Gastronomía', img: img('card-piscina.webp'), alt: 'Piscina cubierta climatizada con deck de madera y salvavidas rojos.',
       tag: 'Piscina + Té · 2 horas', name: 'Day use (Piscina + Té)', priceLabel: 'Precio', price: 'US$ 50',
       desc: 'Dos horas para disfrutar de la piscina interior climatizada y, después, servicio de té en Sudestada Restaurant. No incluye habitación.',
       includes: [
@@ -824,7 +827,7 @@
       cond: 'Por adulto. Reserva previa y sujeto a disponibilidad. Los menores de edad deben concurrir con un adulto a cargo.'
     },
     desayuno: {
-      cat: 'Gastronomía', img: img('sudestada-desayuno.jpg'), alt: 'Mesa de desayuno buffet con croissants, waffles, frutas, café y jugo de naranja.',
+      cat: 'Gastronomía', img: img('sudestada-desayuno.webp'), alt: 'Mesa de desayuno buffet con croissants, waffles, frutas, café y jugo de naranja.',
       tag: 'Buffet · Cocina en vivo', name: 'Desayuno Buffet', priceLabel: 'Precio', price: 'US$ 27',
       desc: 'Desayuno buffet en Sudestada Restaurant con variedad de panes, patisserie, boulangerie, frutas, yogur, cereales, jugos, frutos secos, quesos, fiambres y opciones calientes con cocina en vivo.',
       includes: [
@@ -835,7 +838,7 @@
       cond: 'No reembolsable. No acumulable con otras promociones. Menores de 3 años no pagan. Coordiná tu fecha con reservas.hgimvd@hilton.com.'
     },
     almuerzo: {
-      cat: 'Gastronomía', img: img('sudestada-plato.jpg'), alt: 'Plato de autor con pollo y vegetales frescos junto a una copa de vino blanco.',
+      cat: 'Gastronomía', img: img('sudestada-plato.webp'), alt: 'Plato de autor con pollo y vegetales frescos junto a una copa de vino blanco.',
       tag: 'Buffet · Todos los días', name: 'Almuerzo Buffet', priceLabel: 'Precio', price: 'US$ 39',
       desc: 'Almuerzo buffet con estación de platos fríos, buffet de platos calientes, mesa de dulces y servicio de cafetería. Incluye bebida sin alcohol, con opción de bebida alcohólica por US$ 4 adicionales.',
       includes: [
@@ -847,7 +850,7 @@
       cond: 'Voucher válido por 3 meses desde la fecha de compra. No reembolsable. No acumulable con otras promociones.'
     },
     te: {
-      cat: 'Gastronomía', img: img('escena-sudestada-lens.jpg'), alt: 'Torre de tres pisos con bocados dulces y salados para el servicio de té.',
+      cat: 'Gastronomía', img: img('escena-sudestada-lens.webp'), alt: 'Torre de tres pisos con bocados dulces y salados para el servicio de té.',
       tag: 'Todos los días · 16 a 19 h', name: 'Servicio de Té', priceLabel: 'Precio', price: 'US$ 22',
       desc: 'Una pausa dulce y salada: jugo de naranja, infusión caliente a elección, cookie de sésamo, profiterol de martín fierro, alfajor de maní, mini budín de limón, mini cake de dulce de leche, mini croissant bicolor, sándwiches de miga, scones y más.',
       includes: [
@@ -859,7 +862,7 @@
       cond: 'Por persona. Reserva previa con 24 h de anticipación. No reembolsable. No acumulable con otras promociones. Sujeto a disponibilidad. Voucher válido por 3 meses.'
     },
     'cena-cine': {
-      cat: 'Gastronomía', img: img('promo-cine.jpg'), alt: 'Balde de pochoclo y vasos de bebida con el logo de Movie.',
+      cat: 'Gastronomía', img: img('promo-cine.webp'), alt: 'Balde de pochoclo y vasos de bebida con el logo de Movie.',
       tag: 'Una noche de película · Para 2', name: 'Cena & Cine para 2', priceLabel: 'Precio', price: 'US$ 97',
       desc: 'Cenás en Sudestada Restaurant y luego vas directo desde el hotel al Movie de Montevideo Shopping a ver la película que elijas.',
       includes: [
@@ -962,6 +965,7 @@
     filmDialog.showModal();
     lockScroll();
     if (filmVideo) {
+      if (!filmVideo.getAttribute('poster')) filmVideo.setAttribute('poster', './assets/video/hgi-pelicula-poster.jpg');
       var p = filmVideo.play();
       if (p && typeof p.catch === 'function') p.catch(function () {});
     }
