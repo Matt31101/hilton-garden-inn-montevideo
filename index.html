@@ -11,7 +11,7 @@
   <link rel="preload" href="./assets/fonts/BodoniModa-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/img/escena-montevideo-bg.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261218b">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261218c">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_UY">
@@ -71,6 +71,9 @@
 </head>
 <body id="top" data-scene="montevideo">
   <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- Fondo interactivo: ondas topográficas, polvo suspendido y resplandor del puntero -->
+  <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
 
   <!-- Cortina de entrada -->
   <div class="intro" id="intro" aria-hidden="true">
@@ -150,10 +153,10 @@
 
       <div class="stage__foot">
         <nav class="stage__dots" aria-label="Escenas de la colección">
-          <button class="stage__dot is-active" type="button" data-scene="0" aria-label="Escena 1: Montevideo, el hotel" aria-current="true"><span class="micro">01</span><i aria-hidden="true"></i></button>
-          <button class="stage__dot" type="button" data-scene="1" aria-label="Escena 2: Sudestada, restaurante y bar"><span class="micro">02</span><i aria-hidden="true"></i></button>
-          <button class="stage__dot" type="button" data-scene="2" aria-label="Escena 3: Estancia, habitaciones y suites"><span class="micro">03</span><i aria-hidden="true"></i></button>
-          <button class="stage__dot" type="button" data-scene="3" aria-label="Escena 4: Piscina, bienestar"><span class="micro">04</span><i aria-hidden="true"></i></button>
+          <button class="stage__dot is-active" type="button" data-scene="0" aria-label="Ver escena: Montevideo, el hotel" aria-current="true"><i aria-hidden="true"></i></button>
+          <button class="stage__dot" type="button" data-scene="1" aria-label="Ver escena: Sudestada, restaurante y bar"><i aria-hidden="true"></i></button>
+          <button class="stage__dot" type="button" data-scene="2" aria-label="Ver escena: Estancia, habitaciones y suites"><i aria-hidden="true"></i></button>
+          <button class="stage__dot" type="button" data-scene="3" aria-label="Ver escena: Piscina, bienestar"><i aria-hidden="true"></i></button>
         </nav>
 
         <a class="stage__scroll micro" href="#hotel">
@@ -175,7 +178,7 @@
     <section class="act act--hotel" id="hotel" aria-labelledby="hotelTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>01</span><i aria-hidden="true"></i><span>El hotel</span></p>
+          <p class="act__meta micro"><span>El hotel</span></p>
           <p class="act__place micro">Buceo · Montevideo · Uruguay</p>
         </header>
 
@@ -264,7 +267,7 @@
     <section class="act act--sudes" id="sudestada" aria-labelledby="sudesTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>02</span><i aria-hidden="true"></i><span>Gastronomía</span></p>
+          <p class="act__meta micro"><span>Gastronomía</span></p>
           <p class="act__place micro">Sudestada Restaurante &amp; Bar · 2º piso</p>
         </header>
 
@@ -342,7 +345,7 @@
     <section class="act act--est" id="estancia" aria-labelledby="estTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>03</span><i aria-hidden="true"></i><span>Habitaciones &amp; suites</span></p>
+          <p class="act__meta micro"><span>Habitaciones &amp; suites</span></p>
           <p class="act__place micro">157 Deluxe · 15 suites · 172 llaves</p>
         </header>
 
@@ -418,7 +421,7 @@
     <section class="act act--well" id="bienestar" aria-labelledby="wellTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>04</span><i aria-hidden="true"></i><span>Bienestar</span></p>
+          <p class="act__meta micro"><span>Bienestar</span></p>
           <p class="act__place micro">Piscina cubierta · Fitness center</p>
         </header>
 
@@ -470,7 +473,7 @@
     <section class="act act--events" id="eventos" aria-labelledby="eventsTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>05</span><i aria-hidden="true"></i><span>Eventos &amp; celebraciones</span></p>
+          <p class="act__meta micro"><span>Eventos &amp; celebraciones</span></p>
           <p class="act__place micro">5 salones con luz natural</p>
         </header>
 
@@ -522,7 +525,7 @@
     <section class="act act--promos" id="promociones" aria-labelledby="promosTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>06</span><i aria-hidden="true"></i><span>Promociones</span></p>
+          <p class="act__meta micro"><span>Promociones</span></p>
           <p class="act__place micro">Tienda online · Sujeto a disponibilidad</p>
         </header>
 
@@ -830,7 +833,7 @@
     <section class="act act--film" id="pelicula" aria-labelledby="filmTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>07</span><i aria-hidden="true"></i><span>La película</span></p>
+          <p class="act__meta micro"><span>La película</span></p>
           <p class="act__place micro">00:40 · HD · Producida por el hotel</p>
         </header>
 
@@ -856,7 +859,7 @@
     <section class="act act--ubi" id="ubicacion" aria-labelledby="ubiTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>08</span><i aria-hidden="true"></i><span>Ubicación</span></p>
+          <p class="act__meta micro"><span>Ubicación</span></p>
           <p class="act__place micro">Buceo · Montevideo · Uruguay</p>
         </header>
 
@@ -907,7 +910,7 @@
     <section class="act act--resv" id="reservar" aria-labelledby="resTitle">
       <div class="wrap">
         <header class="act__head" data-reveal>
-          <p class="act__meta micro"><span>09</span><i aria-hidden="true"></i><span>Reservas &amp; contacto</span></p>
+          <p class="act__meta micro"><span>Reservas &amp; contacto</span></p>
           <p class="act__place micro">Respuesta por WhatsApp o email</p>
         </header>
 
@@ -1091,7 +1094,7 @@
         </button>
         <p class="collection__brand micro"><span>Hilton Garden Inn</span><i aria-hidden="true"></i><span>Montevideo</span></p>
         <div class="collection__titlewrap">
-          <p class="micro">04 experiencias · MMXXVI</p>
+          <p class="micro">Cuatro experiencias · MMXXVI</p>
           <h2 class="collection__title" id="collectionTitle">Elegí tu <em>estancia</em></h2>
         </div>
       </div>
@@ -1102,7 +1105,6 @@
           <img class="col-card__img" src="./assets/img/card-montevideo.jpg" width="667" height="1001" loading="lazy" decoding="async" alt="Fachada nocturna de Hilton Garden Inn Montevideo con su cartel iluminado.">
           <span class="col-card__shade" aria-hidden="true"></span>
           <span class="col-card__top">
-            <span class="micro">01</span>
             <span class="col-card__pill micro">El hotel</span>
           </span>
           <span class="col-card__bottom">
@@ -1120,7 +1122,6 @@
           <img class="col-card__img" src="./assets/img/card-sudestada.jpg" width="1300" height="1954" loading="lazy" decoding="async" alt="Plato de autor en sartén de hierro con una copa de vino en Sudestada.">
           <span class="col-card__shade" aria-hidden="true"></span>
           <span class="col-card__top">
-            <span class="micro">02</span>
             <span class="col-card__pill micro">Gastronomía</span>
           </span>
           <span class="col-card__bottom">
@@ -1138,7 +1139,6 @@
           <img class="col-card__img" src="./assets/img/card-estancia.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Habitación Deluxe King con pared naranja, cama king y ventanal con vista a la ciudad.">
           <span class="col-card__shade" aria-hidden="true"></span>
           <span class="col-card__top">
-            <span class="micro">03</span>
             <span class="col-card__pill micro">Habitaciones</span>
           </span>
           <span class="col-card__bottom">
@@ -1156,7 +1156,6 @@
           <img class="col-card__img" src="./assets/img/card-piscina.jpg" width="1920" height="931" loading="lazy" decoding="async" alt="Piscina cubierta climatizada con deck de madera y salvavidas rojos.">
           <span class="col-card__shade" aria-hidden="true"></span>
           <span class="col-card__top">
-            <span class="micro">04</span>
             <span class="col-card__pill micro">Bienestar</span>
           </span>
           <span class="col-card__bottom">
@@ -1233,6 +1232,7 @@
     </div>
   </dialog>
 
-  <script src="./assets/js/app.js?v=20261218b" defer></script>
+  <script src="./assets/js/app.js?v=20261218c" defer></script>
+  <script src="./assets/js/bg.js?v=20261218c" defer></script>
 </body>
 </html>

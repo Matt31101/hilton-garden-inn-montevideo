@@ -23,8 +23,9 @@ python -m http.server 4173 --bind 127.0.0.1
 Abrir **http://localhost:4173/**. No hay build ni dependencias: HTML + CSS + JavaScript vanilla y fuentes locales. También funciona abriendo `index.html` directamente (para el video del modal conviene el servidor local o un hosting estático).
 
 - Página: `index.html`
-- Estilos: `assets/css/styles.css?v=20261218b`
-- Lógica: `assets/js/app.js?v=20261218b`
+- Estilos: `assets/css/styles.css?v=20261218c`
+- Lógica: `assets/js/app.js?v=20261218c`
+- Fondo interactivo: `assets/js/bg.js?v=20261218c`
 - Inventario de fotos, video, fuentes, fuentes de datos y notas legales: [`assets-manifest.json`](./assets-manifest.json)
 - Brief maestro y prompts para regenerar/ampliar el sitio: [`PROMPT.md`](./PROMPT.md)
 
@@ -36,8 +37,9 @@ Abrir **http://localhost:4173/**. No hay build ni dependencias: HTML + CSS + Jav
 |---|---|---|
 | Cortina de entrada | Marca `HILTON GARDEN INN / Montevideo` con aro y rombo azul cielo | Se abre con un iris circular y se desmonta; se cancela con clic, teclado, scroll o touch; oculta con `prefers-reduced-motion` |
 | Header fijo (`#chrome`) | Botón Colección (ícono de dos líneas), wordmark centrado `HILTON GARDEN INN · MONTEVIDEO · URUGUAY` y botón Reservar | Transparente sobre el escenario; al scrollear pasa a barra translúcida con blur y barra de progreso de 1,5 px; el botón Reservar es píldora con hover azul cielo |
-| Escenario / hero (`#stage`, 100svh) | **4 escenas**: Montevideo (fachada al atardecer + lente fachada de día), Sudestada (brunch + lente torre de té), Estancia (habitación + lente living de suite), Piscina (piscina cubierta + lente mesa de café). Título Bodoni Moda gigante, tagline, especificaciones, "Ver detalle", órbita SVG con texto giratorio y marcas, lente circular, leyenda de lente, indicadores 01–04, "Deslizá para explorar" y "Siguiente estancia" con círculo azul cielo | Transición entre escenas con **revelado circular** (`clip-path: circle()`) que nace en la lente o en la tarjeta elegida; la lente hace crossfade; el texto sale/entra con blur, desplazamiento y tracking; Ken Burns lento en el fondo; la lente sigue el puntero con suavizado (o deriva idle); arrastre/swipe horizontal, flechas ←/→ del teclado, botones y puntos; `aria-live` anuncia cada escena |
-| Colección (overlay `#collection`) | Overlay oscuro a pantalla completa con botón cerrar, marca, título "Elegí tu estancia" y **4 tarjetas altas** (01 Montevideo · 02 Sudestada · 03 Estancia · 04 Piscina), cada una con foto, pill de categoría, nombre serif, subtítulo, dato y círculo ↗; enlaces rápidos a Promociones, Eventos, Ubicación, Contacto y WhatsApp | Se abre desde el botón Colección (header) o "Ver la colección" (footer); bloqueo de scroll; trampa de foco y `Esc`; tarjetas con entrada escalonada, hover con elevación/zoom y botón; al elegir una tarjeta se cierra el overlay y la escena se revela con un círculo que nace desde la tarjeta; en mobile las tarjetas son un carrusel horizontal con snap |
+| Fondo interactivo (global) | Canvas 2D fijo detrás de todas las secciones y el footer: ondas topográficas en azul cielo y marfil, polvo suspendido con parallax y resplandor que acompaña al puntero; dos glows estáticos (azul cielo arriba-izquierda, ámbar abajo-derecha) | El resplandor y las ondas siguen al puntero con suavizado; al hacer clic o tap se dispara un pulso circular; en reposo el foco deriva lentamente; el campo se mece con el scroll; se pausa con la pestaña oculta, usa menos líneas y DPR reducido en mobile y dibuja un cuadro estático con `prefers-reduced-motion` |
+| Escenario / hero (`#stage`, 100svh) | **4 escenas**: Montevideo (fachada al atardecer + lente fachada de día), Sudestada (brunch + lente torre de té), Estancia (habitación + lente living de suite), Piscina (piscina cubierta + lente mesa de café). Título Bodoni Moda gigante, tagline, especificaciones, "Ver detalle", órbita SVG con texto giratorio y marcas, lente circular, leyenda de lente, indicadores de líneas (sin numeración), "Deslizá para explorar" y "Siguiente estancia" con círculo azul cielo | Transición entre escenas con **revelado circular** (`clip-path: circle()`) que nace en la lente o en la tarjeta elegida; la lente hace crossfade; el texto sale/entra con blur, desplazamiento y tracking; Ken Burns lento en el fondo; la lente sigue el puntero con suavizado (o deriva idle); arrastre/swipe horizontal, flechas ←/→ del teclado, botones e indicadores; `aria-live` anuncia cada escena |
+| Colección (overlay `#collection`) | Overlay oscuro a pantalla completa con botón cerrar, marca, título "Elegí tu estancia" y **4 tarjetas altas** (Montevideo · Sudestada · Estancia · Piscina), cada una con foto, pill de categoría, nombre serif, subtítulo, dato y círculo ↗; enlaces rápidos a Promociones, Eventos, Ubicación, Contacto y WhatsApp | Se abre desde el botón Colección (header) o "Ver la colección" (footer); bloqueo de scroll; trampa de foco y `Esc`; tarjetas con entrada escalonada, hover con elevación/zoom y botón; al elegir una tarjeta se cierra el overlay y la escena se revela con un círculo que nace desde la tarjeta; en mobile las tarjetas son un carrusel horizontal con snap |
 | 01 · El hotel (`#hotel`) | "Somos Hilton, somos hospitalidad."; 4 métricas (172 habitaciones, 200 m de la Rambla, 05 salones, terraza P16); chips de servicios; composición de fotos con badge de ubicación, inset circular del cartel y aro decorativo; **reseñas** con puntaje 4,4/5 y tres citas de huéspedes | Reveals con `IntersectionObserver`, zoom suave de imágenes y botones píldora; enlace "Ver en el mapa" a Google Maps |
 | 02 · Sudestada (`#sudestada`) | "Aromas y sabores de acá y de allá."; **bento mosaico de 6 fotos + tarjeta editorial** ("Del primer café a la última copa"); horarios de desayuno, almuerzo, té y cena; tarjeta destacada de Servicio de té (US$ 22) | Hover con zoom en el bento; reveals escalonados; CTA "Reservar una mesa" y "Reservar mi té" con mensaje precargado a WhatsApp |
 | 03 · Estancia (`#estancia`) | "Descansar bien es parte del viaje."; 157 Deluxe de 33 m² y 15 suites de 65 m²; grilla de amenities; **galería interactiva de 4 slides** (Deluxe King, Deluxe Doble, Suite, Accesible) con miniaturas, flechas, pill y nota descriptiva | Pestañas con `role="tab"` y navegación por flechas/Home/End; crossfade de imágenes y de textos; botones prev/next; CTA "Consultar disponibilidad" que preselecciona el interés en el formulario |
@@ -57,6 +59,7 @@ Abrir **http://localhost:4173/**. No hay build ni dependencias: HTML + CSS + Jav
 - Tokens en `assets/css/styles.css`: tinta `#0b0d10`, marfil `#f2eee5`, azul cielo `#b9d4ee` (botones y acentos), ámbar `#d8a76b` (panel de Fiestas), bordes hairline, radios 20–26 px en tarjetas e imágenes, grano sutil en escenario y colección.
 - **Motor de escenas** en `assets/js/app.js`: `SCENES` (título, tagline, specs, destino del detalle, fondo, lente, leyenda, anuncio), dos capas de fondo con `clip-path`, lente con dos capas en crossfade, Ken Burns con Web Animations API, texto con secuencia salida→reemplazo→entrada, cola de una transición pendiente, precarga diferida de imágenes de escenas.
 - **Lente**: `requestAnimationFrame` con interpolación (lerp) que sigue el puntero (solo mouse/pen; hasta ±38/±26 px) y deriva en reposo o en touch; se pausa cuando el escenario sale del viewport (`IntersectionObserver`); se desactiva con movimiento reducido.
+- **Fondo interactivo (`assets/js/bg.js`)**: canvas 2D fijo (`position: fixed; z-index: 0; pointer-events: none`, `aria-hidden="true"`) detrás de `main` y del footer, que son transparentes para dejarlo ver (el escenario, el overlay y los diálogos siguen siendo opacos). Dibuja ~38 líneas topográficas (22 en mobile) con dos senos por punto y una ondulación de deriva; el puntero (radio ~235 px) levanta ondas concéntricas y un resplandor radial, y cada clic/tap agrega un pulso expansivo de ~1,15 s. Suma polvo suspendido (24 motas, 14 en mobile) con parallax de scroll; tras 2,6 s sin movimiento el foco sigue una trayectoria idle. El lienzo se limita a 2560×1600 px (DPR ≤ 1,75 en escritorio y 1,5 en mobile), se pausa con `visibilitychange`, se reconstruye con `resize` (debounce 160 ms) y con movimiento reducido dibuja un único cuadro estático.
 - **Colección**: overlay `role="dialog"` con `aria-modal`, bloqueo de scroll con `scrollbar-gutter: stable` (sin salto de layout), trampa de foco, cierre con `Esc`, retorno de foco y revelado circular desde la tarjeta elegida.
 - **Diálogos**: `<dialog>` nativo con `showModal()`, cierre por botón/backdrop/`Esc`, bloqueo de scroll y foco devuelto al disparador; el video se pausa y reinicia al cerrar.
 - **Formulario sin backend**: valida en el navegador y prepara el texto para WhatsApp (`wa.me`) o `mailto:`. No se envía nada a un servidor. Honeypot `website`.
@@ -98,13 +101,14 @@ Fuentes principales: sitio de promociones del hotel (`hiltongardeninnmontevideo-
 
 ```text
 Hotel/
-├─ index.html                     Página completa (hero + 9 capítulos + overlay + 2 diálogos)
+├─ index.html                     Página completa (fondo interactivo + hero + 9 capítulos + overlay + 2 diálogos)
 ├─ README.md                      Este documento
 ├─ PROMPT.md                      Brief maestro y prompts para regenerar/ampliar el sitio
 ├─ assets-manifest.json           Inventario de fotos, video, fuentes, datos y notas legales
 └─ assets/
    ├─ css/styles.css              Sistema visual completo (tokens, escenario, overlay, secciones, responsive, reduced motion)
    ├─ js/app.js                   Motor de escenas, lente, colección, galerías, promociones, película y formulario
+   ├─ js/bg.js                    Fondo interactivo (ondas topográficas, polvo y resplandor del puntero)
    ├─ fonts/                      Bodoni Moda, Cormorant Garamond y Manrope (woff2)
    ├─ img/                        37 fotos optimizadas del hotel y sus experiencias
    └─ video/                      hgi-pelicula.mp4 + hgi-pelicula-poster.jpg
@@ -120,7 +124,8 @@ Hotel/
 - **Habitaciones y salones:** `ROOMS` y `VENUES` en `app.js`; las imágenes y miniaturas están en `index.html` (galería `#roomGallery`) y se precargan al iniciar.
 - **Formulario y WhatsApp:** número en `WA_NUMBER` y email en `EMAIL` (inicio de `app.js`); el mensaje se arma en `buildMessage`. Para cambiar el número, actualizar también los `href="https://wa.me/59826238000"` de `index.html` y los enlaces del footer/contacto.
 - **Colores y tipografías:** tokens al inicio de `assets/css/styles.css` (`:root`), fuentes en `@font-face`.
-- **Caché:** al modificar CSS o JS, subir el `?v=` de `index.html` (actualmente `20261218b`).
+- **Fondo interactivo:** en `assets/js/bg.js` se ajustan la cantidad de líneas (`count` y `mCount`), la amplitud (`amp1`/`amp2`), la opacidad (`alpha`), el radio de influencia (`R`), la densidad de polvo y los colores (`SKY`, `IVORY`). Los glows estáticos de esquina viven en `.bg-canvas` (CSS). Para desactivarlo, alcanza con quitar el `<canvas id="bgCanvas">` y la etiqueta `<script>` de `bg.js`.
+- **Caché:** al modificar CSS o JS, subir el `?v=` de `index.html` (actualmente `20261218c`).
 
 ---
 

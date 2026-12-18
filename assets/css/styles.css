@@ -146,6 +146,21 @@ a { color: inherit; }
 }
 .skip:focus { transform: none; }
 
+/* ---------- Fondo interactivo ---------- */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 16% 10%, rgba(185, 212, 238, 0.075), transparent 62%),
+    radial-gradient(46% 40% at 86% 88%, rgba(216, 167, 107, 0.055), transparent 66%);
+}
+main { position: relative; z-index: 1; }
+
 /* ---------- Utilidades tipográficas ---------- */
 .wrap {
   width: min(100% - 2 * var(--pad), 1320px);
@@ -820,29 +835,31 @@ body[data-scene="piscina"] .stage__veil {
   justify-self: start;
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.5vw, 20px);
+  gap: clamp(4px, 0.8vw, 12px);
 }
 .stage__dot {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 2px;
+  justify-content: flex-start;
+  padding: 13px 4px;
   border: 0;
   background: none;
-  color: rgba(243, 239, 230, 0.6);
+  color: rgba(243, 239, 230, 0.5);
+  cursor: pointer;
   transition: color 0.3s ease;
 }
-.stage__dot .micro { color: inherit; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
 .stage__dot i {
   display: block;
-  width: 12px; height: 1px;
+  width: 18px; height: 1.5px;
+  border-radius: 2px;
   background: currentColor;
-  opacity: 0.7;
-  transition: width 0.5s var(--ease), opacity 0.3s ease, background 0.3s ease;
+  transition: width 0.55s var(--ease), background 0.3s ease;
 }
 .stage__dot:hover { color: var(--ivory); }
+.stage__dot:hover i { width: 26px; }
 .stage__dot.is-active { color: var(--ivory); }
-.stage__dot.is-active i { width: 34px; background: var(--sky); opacity: 1; }
+.stage__dot.is-active i { width: 46px; background: var(--sky); }
+.stage__dot:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; border-radius: 4px; }
 
 .stage__scroll {
   justify-self: center;
@@ -914,7 +931,7 @@ body[data-scene="piscina"] .stage__veil {
 .act {
   position: relative;
   padding-block: clamp(58px, 7vw, 104px);
-  background: var(--ink);
+  background: transparent;
 }
 .act__head {
   display: flex;
@@ -928,13 +945,20 @@ body[data-scene="piscina"] .stage__veil {
 .act__meta {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
-  color: var(--ivory-2);
-  letter-spacing: 0.24em;
+  color: var(--ivory);
+  letter-spacing: 0.28em;
 }
-.act__meta span:first-child { color: var(--sky); letter-spacing: 0.14em; }
-.act__meta i { display: block; width: 26px; height: 1px; background: var(--line-strong); }
+.act__meta::before {
+  content: "";
+  display: block;
+  width: 5px; height: 5px;
+  margin-right: 4px;
+  background: var(--sky);
+  transform: rotate(45deg);
+  flex: none;
+}
 .act__place { margin: 0; color: var(--ivory-3); letter-spacing: 0.22em; text-align: right; }
 
 .act__title {
@@ -2019,8 +2043,7 @@ figure[data-reveal].in img,
 .act--resv {
   padding-bottom: clamp(70px, 8vw, 120px);
   background:
-    radial-gradient(90% 55% at 50% 0%, rgba(185, 212, 238, 0.1) 0%, rgba(185, 212, 238, 0.03) 38%, transparent 72%),
-    var(--ink);
+    radial-gradient(90% 55% at 50% 0%, rgba(185, 212, 238, 0.1) 0%, rgba(185, 212, 238, 0.03) 38%, transparent 72%);
 }
 .resv {
   display: grid;
@@ -2143,9 +2166,11 @@ figure[data-reveal].in img,
    FOOTER
    ========================================================================== */
 .footer {
+  position: relative;
+  z-index: 1;
   padding: clamp(52px, 6vw, 86px) 0 26px;
   border-top: 1px solid var(--line-soft);
-  background: #07090b;
+  background: linear-gradient(180deg, rgba(7, 9, 11, 0.22) 0%, rgba(7, 9, 11, 0.72) 55%, rgba(7, 9, 11, 0.88) 100%);
   overflow: hidden;
 }
 .footer__top {
@@ -2343,10 +2368,9 @@ figure[data-reveal].in img,
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
 }
-.col-card__top > .micro { color: rgba(243, 239, 230, 0.88); font-size: 0.6rem; letter-spacing: 0.18em; }
 .col-card__pill {
   display: inline-flex;
   align-items: center;
@@ -2658,9 +2682,10 @@ dialog.modal[open]::backdrop { animation: backdropIn 0.45s ease both; }
   .chrome__cta .micro { letter-spacing: 0.16em; }
   .stage__foot { grid-template-columns: 1fr auto; padding-inline: 16px; }
   .stage__scroll { display: none; }
-  .stage__dots { gap: 10px; }
-  .stage__dot { gap: 6px; }
-  .stage__dot.is-active i { width: 26px; }
+  .stage__dots { gap: 6px; }
+  .stage__dot { padding: 13px 4px; }
+  .stage__dot i { width: 14px; }
+  .stage__dot.is-active i { width: 36px; }
   .stage__next-label .long { display: none; }
   .stage__next-label .short { display: inline; }
   .stage__next-label { letter-spacing: 0.18em; font-size: 0.56rem; }
@@ -2742,9 +2767,10 @@ dialog.modal[open]::backdrop { animation: backdropIn 0.45s ease both; }
   .chrome__brand-top { letter-spacing: 0.18em; gap: 6px; }
   .chrome__brand-top i { display: none; }
   .chrome__cta { padding: 8px 11px; }
-  .stage__dots { gap: 7px; }
-  .stage__dot.is-active i { width: 18px; }
-  .stage__dot i { width: 9px; }
+  .stage__dots { gap: 4px; }
+  .stage__dot { padding: 13px 3px; }
+  .stage__dot i { width: 12px; }
+  .stage__dot.is-active i { width: 28px; }
   .stage__next-circle { width: 44px; }
   .tickets__grid { grid-template-columns: 1fr 1fr; }
   .gal__thumbs { gap: 7px; }
